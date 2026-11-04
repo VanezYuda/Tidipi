@@ -16,6 +16,67 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--page);padding:16px;min-height:100vh}
+
+  /* --- STYLES NAVBAR --- */
+  .navbar {
+    max-width: 1200px;
+    margin: 0 auto 20px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--card);
+    border-radius: 20px;
+  }
+  .navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .navbar .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    align-items: center;
+  }
+  .navbar .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .navbar .nav-links a:hover {
+    color: var(--gold);
+  }
+  .navbar .btn-nav {
+    background: var(--clay);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 999px;
+    transition: background 0.2s;
+  }
+  .navbar .btn-nav:hover {
+    background: var(--gold);
+  }
+
+  /* Responsive Navbar */
+  @media (max-width: 640px) {
+    .navbar {
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px;
+    }
+    .navbar .nav-links {
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  /* --- STYLES HERO --- */
   .hero{
     position:relative;overflow:hidden;
     max-width:1200px;margin:0 auto;min-height:620px;
@@ -58,6 +119,21 @@
 </style>
 </head>
 <body>
+
+<!-- NAVBAR DITAMBAHKAN DI SINI -->
+<header>
+  <nav class="navbar">
+    <a href="#" class="logo">TIDIPI</a>
+    <ul class="nav-links">
+      <li><a href="#">Beranda</a></li>
+      <li><a href="#tentang">Tentang Kami</a></li>
+      <li><a href="#layanan">Layanan 3D</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak" class="btn-nav">Hubungi Kami</a></li>
+    </ul>
+  </nav>
+</header>
+
 <section class="hero">
   <div class="copy">
     <h1>Wujudkan Desain 3D Impianmu Bersama TIDIPI!</h1>
