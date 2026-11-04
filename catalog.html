@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Produk & Komponen Siap Cetak</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f8fe;
+    --ink: #111a33;
+    --text: #4a5068;
+    --gold: #bb8a2e;
+    --card: #ffffff;
+    --line: #e4e7f1;
+    --thumb: #e3ecfd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .catalog { max-width: 1040px; margin: 0 auto; padding: 24px; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .head h2 { font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; line-height: 1.2; }
+  .head p { font-size: 14px; margin-top: 6px; }
+
+  .nav { display: flex; gap: 10px; flex-shrink: 0; margin-top: 8px; }
+  .nav button {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    cursor: pointer; display: grid; place-items: center;
+  }
+  .nav button.next { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  .nav button:focus-visible, .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 40px; }
+  .chip {
+    font: 600 11px/1 "Plus Jakarta Sans", sans-serif;
+    padding: 11px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    cursor: pointer;
+  }
+  .chip.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+  .track {
+    display: flex; gap: 18px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 4px 4px 12px; margin: -4px;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+
+  .card {
+    flex: 0 0 225px; scroll-snap-align: start;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 24px; padding: 12px;
+    box-shadow: 0 2px 8px rgba(20, 30, 70, .04);
+    display: flex; flex-direction: column;
+  }
+  .thumb {
+    height: 150px; border-radius: 6px; background: var(--thumb);
+    overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin: 14px 0 6px; }
+  .card .desc { font-size: 11px; line-height: 1.6; min-height: 36px; }
+  .meta { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+  .meta small { display: block; font-size: 9px; font-weight: 700; color: var(--text); }
+  .meta strong { display: block; font-size: 16px; font-weight: 700; color: var(--gold); margin-top: 3px; }
+
+  .empty { font-size: 14px; padding: 24px 0; }
+
+  @media (max-width: 600px) {
+    .head h2 { font-size: 24px; }
+    .card { flex-basis: 78%; }
+  }
+</style>
+</head>
+<body>
+<section class="catalog">
+  <div class="head">
+    <div>
+      <h2>Katalog Produk &amp; Komponen Siap Cetak</h2>
+      <p>Pilihan model teruji yang siap dicetak untuk kebutuhan riset, otomasi, maupun media pembelajaran.</p>
+    </div>
+    <div class="nav">
+      <button id="prev" aria-label="Sebelumnya">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button id="next" class="next" aria-label="Berikutnya">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chips" id="chips" role="tablist"></div>
+  <div class="track" id="track"></div>
+</section>
+
+<script>
+  // Tambah / ubah produk di sini. Isi "img" dengan URL foto produk.
+  const products = [
+    { name: "Dudukan Mikroskop Digital", cat: "Prototipe Mesin", price: 65000, img: "",
+      desc: "Dudukan modular tahan getaran untuk mikroskop optik laboratorium biologi." },
+    { name: "Planetary Gearbox Reducer", cat: "Prototipe Mesin", price: 120000, img: "",
+      desc: "Rasio reduksi 5:1 untuk motor stepper robotika mobilitas tinggi." },
+    { name: "Case Sensor IoT Smart Farm", cat: "Prototipe Mesin", price: 48000, img: "",
+      desc: "Casing IP65 tahan panas dan hujan untuk monitoring lahan pertanian POLIJE." },
+    { name: "Human Heart Anatomical", cat: "Miniatur", price: 145000, img: "",
+      desc: "Model organ peraga interaktif dengan sambungan magnetik untuk praktikum." },
+    { name: "Gantungan Kunci Logo Kampus", cat: "Gantungan Kunci", price: 15000, img: "",
+      desc: "Gantungan kunci custom dengan logo atau nama pilihan Anda." },
+    { name: "Gantungan Kunci Nama 3D", cat: "Gantungan Kunci", price: 18000, img: "",
+      desc: "Huruf timbul warna-warni, cocok untuk suvenir dan hadiah." },
+    { name: "Miniatur Gedung Rektorat", cat: "Miniatur", price: 95000, img: "",
+      desc: "Replika skala detail untuk pajangan dan media presentasi." },
+    { name: "Maket Rumah Tinggal Tipe 36", cat: "Maket Arsitektur", price: 175000, img: "",
+      desc: "Maket denah dan fasad skala 1:50 untuk tugas desain arsitektur." },
+    { name: "Maket Jembatan Rangka", cat: "Maket Arsitektur", price: 110000, img: "",
+      desc: "Model struktur jembatan untuk praktik analisis gaya dan beban." }
+  ];
+
+  const categories = ["Semua Komponen", "Prototipe Mesin", "Gantungan Kunci", "Miniatur", "Maket Arsitektur"];
+  const rupiah = n => "Rp " + n.toLocaleString("id-ID");
+
+  const chips = document.getElementById("chips");
+  const track = document.getElementById("track");
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  let active = categories[0];
+
+  function renderChips() {
+    chips.innerHTML = "";
+    categories.forEach(c => {
+      const b = document.createElement("button");
+      b.className = "chip" + (c === active ? " active" : "");
+      b.textContent = c;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", c === active);
+      b.onclick = () => { active = c; renderChips(); renderCards(); };
+      chips.appendChild(b);
+    });
+  }
+
+  function renderCards() {
+    const list = active === categories[0] ? products : products.filter(p => p.cat === active);
+    track.innerHTML = list.length ? "" : '<p class="empty">Belum ada produk di kategori ini.</p>';
+    list.forEach(p => {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML = `
+        <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}">` : ""}</div>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="meta"><small>Mulai Dari</small><strong>${rupiah(p.price)}</strong></div>`;
+      track.appendChild(el);
+    });
+    track.scrollTo({ left: 0, behavior: "auto" });
+    updateButtons();
+  }
+
+  function updateButtons() {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+
+  const step = () => (track.querySelector(".card")?.offsetWidth || 225) + 18;
+  prev.onclick = () => track.scrollBy({ left: -step() * 2 });
+  next.onclick = () => track.scrollBy({ left: step() * 2 });
+  track.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons);
+
+  renderChips();
+  renderCards();
+</script>
+</body>
+</html>
