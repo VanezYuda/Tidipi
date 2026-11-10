@@ -7,8 +7,11 @@
 }
 
 html, body {
-  width: 100%;
-  overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    width:
+    width: 100%;
+    overflow-x: hidden;
 }
 
 :root {
@@ -41,6 +44,9 @@ body {
    HEADER / NAVBAR DESKTOP
 ======================================== */
 .site-header {
+    margin-top: 0 !important; /* Menghilangkan jarak di atas navbar */
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
   width: 100%;
   background-color: var(--header-bg);
   display: flex;
