@@ -16,11 +16,11 @@ html, body {
 
 :root {
   --bg-page: #f8f9fc;
-  --header-bg: #4a380e; /* Warna cokelat tua persis seperti referensi gambar */
+  --header-bg: #0DA6D6; /* Warna cokelat tua persis seperti referensi gambar */
   --card-bg: linear-gradient(135deg, #fefcf7 0%, #f3ead8 100%);
   --primary-gold: #8c6225;
   --primary-gold-hover: #704d1c;
-  --text-dark: #3a2e22;
+  --text-dark: #0DA6D6;
   --text-muted: #5c4e3f;
   --border-color: #e6dcce;
   --radius-lg: 24px;
@@ -41,21 +41,23 @@ body {
 }
 
 /* ========================================
-   HEADER / NAVBAR DESKTOP
+   HEADER / NAVBAR FIXED
 ======================================== */
 .site-header {
-  width: 100%;
-  background-color: var(--header-bg);
-  display: grid;
-  grid-template-columns: 200px 1fr 200px; /* Membagi header menjadi 3 kolom: Kiri (Logo), Tengah (Nav), Kanan (Akun) dengan lebar seimbang */
-  align-items: center;
-  padding: 16px 48px;
-  box-sizing: border-box;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  margin: 0;
+    width: 100%;
+    height: 80px;
+    background-color: var(--header-bg);
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    align-items: center;
+    padding: 0 48px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin: 0;
 }
 
 /* ========================================
@@ -72,42 +74,44 @@ body {
    MENU NAVIGASI
 ======================================== */
 .main-nav {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 0 auto;
 }
 
 .main-nav a {
-  text-decoration: none;
-  color: #ebdcb9;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: var(--transition);
+    position: relative; /* Acuan posisi garis bawah */
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    padding: 8px 0;
 }
 
+/* Efek Hover Tulisan */
 .main-nav a:hover,
 .main-nav a[aria-current="page"] {
-  color: #ffffff;
-  font-weight: 600;
+    color: #000000;
+    font-weight: 600;
 }
 
-/* Garis bawah menu */
+/* Garis bawah navbar */
 .main-nav a::after {
     content: "";
     position: absolute;
-
     left: 0;
-    bottom: -7px;
-
+    bottom: 0;
     width: 0;
     height: 2px;
-
-    background-color: #2563eb;
-    transition: width 0.3s ease;
+    background-color: #000000;
+    transition: width 0.3s ease-in-out;
 }
 
-.main-nav a:hover::after {
+/* Garis muncul ketika cursor diarahkan */
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after {
     width: 100%;
 }
 
@@ -179,7 +183,7 @@ body {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #ebdcb9;
+  color: #ffffff;
   transition: var(--transition);
 }
 
