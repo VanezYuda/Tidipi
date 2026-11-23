@@ -5,7 +5,8 @@
   padding: 40px 24px;
   max-width: 1400px;
   margin: 0 auto 40px;
-  background-color: var(--bg-card, rgba(255, 255, 255, 0.9));
+  /* background-color: var(--bg-card, rgba(255, 255, 255, 0.9)); */
+  background-color: #F4F7FF;
   border-radius: var(--radius-md, 12px);
   border: 1px solid var(--border-color, rgba(226, 232, 240, 0.8));
   box-shadow: var(--shadow-md, 0 10px 25px -3px rgba(0, 0, 0, 0.1));

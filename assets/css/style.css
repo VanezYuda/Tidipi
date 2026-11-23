@@ -9,14 +9,13 @@
 html, body {
     margin: 0;
     padding: 0;
-    width:
     width: 100%;
     overflow-x: hidden;
 }
 
 :root {
   --bg-page: #f8f9fc;
-  --header-bg: #0DA6D6; /* Warna cokelat tua persis seperti referensi gambar */
+  --header-bg: #0DA6D6;
   --card-bg: linear-gradient(135deg, #fefcf7 0%, #f3ead8 100%);
   --primary-gold: #8c6225;
   --primary-gold-hover: #704d1c;
@@ -31,6 +30,7 @@ html, body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px; 
 }
 
 body {
