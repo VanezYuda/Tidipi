@@ -1,0 +1,266 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width:
+    width: 100%;
+    overflow-x: hidden;
+}
+
+:root {
+  --bg-page: #f8f9fc;
+  --header-bg: #0DA6D6; /* Warna cokelat tua persis seperti referensi gambar */
+  --card-bg: linear-gradient(135deg, #fefcf7 0%, #f3ead8 100%);
+  --primary-gold: #8c6225;
+  --primary-gold-hover: #704d1c;
+  --text-dark: #0DA6D6;
+  --text-muted: #5c4e3f;
+  --border-color: #e6dcce;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --shadow-lg: 0 20px 40px rgba(74, 56, 14, 0.08);
+  --transition: all 0.25s ease-in-out;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #ffff;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ========================================
+   HEADER / NAVBAR FIXED
+======================================== */
+.site-header {
+    width: 100%;
+    height: 80px;
+    background-color: var(--header-bg);
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    align-items: center;
+    padding: 0 48px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin: 0;
+}
+
+/* ========================================
+   LOGO TIDIPI
+======================================== */
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* ========================================
+   MENU NAVIGASI
+======================================== */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 0 auto;
+}
+
+.main-nav a {
+    position: relative; /* Acuan posisi garis bawah */
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    padding: 8px 0;
+}
+
+/* Efek Hover Tulisan */
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+    color: #000000;
+    font-weight: 600;
+}
+
+/* Garis bawah navbar */
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #000000;
+    transition: width 0.3s ease-in-out;
+}
+
+/* Garis muncul ketika cursor diarahkan */
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after {
+    width: 100%;
+}
+
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ========================================
+   CONTENT SECTION
+======================================== */
+
+.content-section {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* ========================================
+   IFRAME CONTENT
+======================================== */
+
+.content-frame {
+    display: block;
+
+    width: 100%;
+    height: 850px;
+
+    border: none;
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 1024px) {
+    .content-frame {
+        width: 100%;
+        height: 850px;
+    }
+}
+
+
+/* ========================================
+   ACCOUNT NAVIGATION
+======================================== */
+.account-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto; /* Memastikan posisi selalu di kanan */
+  flex-shrink: 0;
+}
+
+/* Sign In */
+.sign-in {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: var(--transition);
+}
+
+.sign-in:hover {
+  color: #ffffff;
+}
+
+/* Log Out Button */
+.logout-button {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  color: #3a2e22;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logout-button:hover {
+  background-color: #f3ead8;
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   DESKTOP 1024px - 1280px
+======================================== */
+@media (min-width: 1024px) and (max-width: 1280px) {
+    .site-header {
+        padding: 0 3%;
+        gap: 14px;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    .main-nav {
+        gap: 15px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .sign-in {
+        font-size: 13px;
+    }
+
+    .logout-button {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   DESKTOP LAYAR BESAR
+======================================== */
+@media (min-width: 1440px) {
+    .site-header {
+        padding: 0 6%;
+        height: 80px;
+    }
+
+    .brand {
+        font-size: 28px;
+    }
+
+    .main-nav {
+        gap: 30px;
+    }
+
+    .main-nav a {
+        font-size: 15px;
+    }
+}

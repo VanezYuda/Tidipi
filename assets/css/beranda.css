@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+  --bg-card: #fdfbf7;
+  --primary-gold: #c27833;
+  --primary-gold-hover: #a66326;
+  --text-dark: #2d2621;
+  --text-muted: #5c534e;
+  --border-color: rgba(226, 232, 240, 0.8);
+  --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+  --transition: all 0.25s ease-in-out;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.tidipi-hero-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+    color: #0f172a;
+    padding-top: 130px;
+}
+
+.tidipi-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* Topbar */
+.tidipi-topbar {
+  background: #06b6d4;
+  padding: 12px 0;
+}
+
+.tidipi-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tidipi-brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.tidipi-brand-mark {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+
+.tidipi-brand-mark sub {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tidipi-brand-sub {
+  font-size: 8px;
+  opacity: 0.9;
+}
+
+.tidipi-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tidipi-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.tidipi-nav a:hover {
+  opacity: 0.8;
+}
+
+.tidipi-signin-btn {
+  background: #ffffff;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Hero Content */
+.tidipi-hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 48px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.tidipi-hero-title {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 20px;
+}
+
+.tidipi-hero-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #334155;
+  max-width: 480px;
+  margin: 0 0 32px;
+}
+
+.tidipi-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.tidipi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.tidipi-btn-primary {
+  background: #06b6d4;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(6, 182, 212, 0.35);
+}
+
+.tidipi-btn-primary:hover {
+  background: #0891b2;
+  transform: translateY(-1px);
+}
+
+.tidipi-btn-outline {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+}
+
+.tidipi-btn-outline:hover {
+  background: #f8fafc;
+}
+
+.tidipi-illustration {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .tidipi-nav {
+    display: none;
+  }
+
+  .tidipi-hero-grid {
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+    text-align: left;
+  }
+}
