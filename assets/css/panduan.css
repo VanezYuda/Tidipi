@@ -1,18 +1,21 @@
 /* Section Panduan */
 .design-guide-section {
   max-width: 1400px;
-  /* margin: 0 auto 40px; */
-  margin: auto;
+  margin: 0 auto 0;
   padding: 40px 24px;
+  padding-top: 40px;
+    padding-bottom: 40px;
+
   scroll-margin-top: 150px;
-  min-height: 80vh;
+  min-height: auto;
+
   background-color: #F4F7FF;
   border-radius: var(--radius-md, 12px);
   border: 1px solid var(--border-color, rgba(226, 232, 240, 0.8));
   box-shadow: var(--shadow-md, 0 10px 25px -3px rgba(0, 0, 0, 0.1));
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-}
 
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
 .design-guide-container {
   max-width: 1000px;
   margin: 0 auto;
@@ -148,4 +151,18 @@
   width: 100% !important;
   max-width: 1000px;
   gap: 16px;
+}
+
+.design-guide-section {
+    height: auto !important;
+    min-height: unset !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 50px !important;
+}
+
+#panduan .content-frame {
+    display: block;
+    width: 100%;
+    height: 550px;
+    border: none;
 }
