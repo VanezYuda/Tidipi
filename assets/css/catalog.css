@@ -1,22 +1,35 @@
 /* ==========================================================================
    KATALOG SECTION STYLES
    ========================================================================== */
+
+   *, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
 .catalog-section {
-  padding: 40px 24px;
-  max-width: 1400px;
-  margin: 0 auto 40px;
+  scroll-margin-top: 115px;  /* tinggi navbar + sedikit jarak */
+  padding: 24px 24px 28px;
+  max-width: none;
+  margin: 0 0 40px;
   /* background-color: var(--bg-card, rgba(255, 255, 255, 0.9)); */
   background-color: #F4F7FF;
-  border-radius: var(--radius-md, 12px);
+  border-radius: var(--radius-md, 8px);
   border: 1px solid var(--border-color, rgba(226, 232, 240, 0.8));
   box-shadow: var(--shadow-md, 0 10px 25px -3px rgba(0, 0, 0, 0.1));
+  border-left: none;
+  border-right: none;
+  border-top: none;
 }
 
 .catalog-header-wrapper {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: 15px;
   gap: 20px;
 }
 
@@ -58,7 +71,13 @@
 }
 
 /* Tombol Panah Kanan-Kiri */
-.catalog-nav-arrows { justify-content: center; margin-top: 24px; }
+.catalog-nav-arrows {
+  display: flex;
+  justify-content: center;  /* tengah horizontal */
+  gap: 12px;
+  margin-top: 16px;         /* jarak dari kartu */
+}
+
 
 .arrow-btn {
   width: 40px;
@@ -149,7 +168,7 @@
   aspect-ratio: 1 / 1;
   background-color: #e0f2fe; /* Warna placeholder gambar */
   border-radius: 4px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   object-fit: cover;
 }
 
@@ -164,7 +183,7 @@
   font-size: 0.875rem;
   color: var(--text-muted, #475569);
   line-height: 1.5;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .catalog-card-footer {
@@ -195,10 +214,19 @@
 @media (max-width: 560px) { .catalog-card { flex-basis: 80%; } }
 
 .wa-btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; padding: 8px;
-  border: 1px solid #333; border-radius: 9999px;
-  background: transparent; font-weight: 600; font-size: .8rem;
-  text-decoration: none; color: #111;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 8px;
+  width: 100%; 
+  box-sizing: border-box; /*agar button pas di tengah*/
+  padding: 8px;
+  border: 1px solid #333; 
+  border-radius: 9999px;
+  background: transparent; 
+  font-weight: 600; 
+  font-size: .8rem;
+  text-decoration: none; 
+  color: #111;
 }
 .wa-btn:hover { background: #25D366; color: #fff; border-color: #25D366; }
