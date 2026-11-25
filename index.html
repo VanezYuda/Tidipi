@@ -25,7 +25,7 @@
                 TIDIPI
             </a>
 
-            <nav class="main-nav" aria-label="Navigasi utama">
+            <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
                 <a href="#beranda">Beranda</a>
                 <a href="#tentang-kami">Tentang Kami</a>
                 <a href="#katalog">Katalog</a>
@@ -34,11 +34,16 @@
                 <a href="#panduan">Panduan</a>
             </nav>
 
-            <div class="account-nav">
-                <a class="logout-button" href="#masuk">
-                    Sign In
-                </a>
-            </div>
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="main-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
         </header>
 
@@ -125,5 +130,6 @@
             </section>
         </main>
     </div>
+    <script src="assets/js/navbar.js" defer></script>
 </body>
 </html>
