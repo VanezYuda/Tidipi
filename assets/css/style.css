@@ -155,6 +155,35 @@ body {
     overflow: hidden;
 }
 
+/* Tentang Kami memakai tinggi section-nya sendiri; lingkaran dibuat di halaman
+   induk supaya dapat melewati batas iframe dan menyatu dengan section berikutnya. */
+#tentang-kami {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    min-height: 620px;
+    overflow: visible;
+}
+
+#tentang-kami .content-frame {
+    height: 100vh;
+    min-height: 620px;
+    overflow: hidden;
+}
+
+#tentang-kami::after {
+    position: absolute;
+    z-index: 2;
+    right: -42px;
+    bottom: -36px;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: rgba(70, 190, 228, 0.3);
+    content: "";
+    pointer-events: none;
+}
+
 /* ========================================
    DESKTOP
 ======================================== */
@@ -163,6 +192,21 @@ body {
     .content-frame {
         width: 100%;
         height: 850px;
+    }
+}
+
+@media (max-width: 700px) {
+    #tentang-kami,
+    #tentang-kami .content-frame {
+        height: 100vh;
+        min-height: 720px;
+    }
+
+    #tentang-kami::after {
+        right: -28px;
+        bottom: -26px;
+        width: 100px;
+        height: 100px;
     }
 }
 
