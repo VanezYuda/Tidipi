@@ -11,7 +11,7 @@ body {
 }
 
 .catalog-section {
-  scroll-margin-top: 115px;  /* tinggi navbar + sedikit jarak */
+  scroll-margin-top: 90px;  /* tinggi navbar + sedikit jarak */
   padding: 24px 24px 28px;
   max-width: none;
   margin: 0 0 40px;
