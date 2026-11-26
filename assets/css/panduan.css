@@ -1,19 +1,16 @@
 /* Section Panduan */
 .design-guide-section {
-  max-width: 1400px;
-  margin: 0 auto 0;
+  max-width: 1600px;
+  margin: 0 auto 30px;
   padding: 40px 24px;
-  padding-top: 40px;
-    padding-bottom: 40px;
-
+  padding-top: 30px;
+  padding-bottom: 40px;
   scroll-margin-top: 150px;
   min-height: auto;
-
   background-color: #F4F7FF;
   border-radius: var(--radius-md, 12px);
   border: 1px solid var(--border-color, rgba(226, 232, 240, 0.8));
   box-shadow: var(--shadow-md, 0 10px 25px -3px rgba(0, 0, 0, 0.1));
-
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 .design-guide-container {
@@ -70,10 +67,10 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.design-guide-card:hover {
+/* .design-guide-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-}
+} */
 
 /* Icon */
 .design-guide-icon {
@@ -151,13 +148,6 @@
   width: 100% !important;
   max-width: 1000px;
   gap: 16px;
-}
-
-.design-guide-section {
-    height: auto !important;
-    min-height: unset !important;
-    margin-bottom: 0 !important;
-    padding-bottom: 50px !important;
 }
 
 #panduan .content-frame {
