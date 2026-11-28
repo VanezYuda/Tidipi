@@ -25,20 +25,25 @@
                 TIDIPI
             </a>
 
-            <nav class="main-nav" aria-label="Navigasi utama">
+            <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
                 <a href="#beranda">Beranda</a>
                 <a href="#tentang-kami">Tentang Kami</a>
                 <a href="#katalog">Katalog</a>
                 <a href="#galeri">Galeri</a>
+                <a href="#review">Custom</a>
                 <a href="#panduan">Panduan</a>
-                <a href="#custom">Custom</a>
             </nav>
 
-            <div class="account-nav">
-                <a class="logout-button" href="#masuk">
-                    Sign In
-                </a>
-            </div>
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="main-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
         </header>
 
@@ -61,6 +66,7 @@
                     src="Dashboard/about.html"
                     title="Tentang Kami TIDIPI"
                     class="content-frame"
+                    scrolling="no"
                     loading="lazy">
                 </iframe>
             </section>
@@ -85,6 +91,24 @@
                 </iframe>
             </section>
 
+<<<<<<< HEAD
+            <!-- Review -->
+            <section id="review" class="content-section">
+                <iframe
+                    src="Dashboard/review.html"
+                    title="Review TIDIPI"
+=======
+            <!-- PANDUAN -->
+            <section id="panduan" class="content-section">
+                <iframe
+                    src="Dashboard/panduan.html"
+                    title="Panduan TIDIPI"
+>>>>>>> e911db3a58a0ba46026570709a918f6a2fa9f194
+                    class="content-frame"
+                    loading="lazy">
+                </iframe>
+            </section>
+
             <!-- PANDUAN -->
             <section id="panduan" class="content-section">
                 <iframe
@@ -95,9 +119,17 @@
                 </iframe>
             </section>
 
+            <!-- FOOTER -->
+            <section id="footer" class="content-section">
+                <iframe
+                    src="Dashboard/footeer.html"
+                    title="Footer TIDIPI"
+                    class="content-frame"
+                    loading="lazy">
+                </iframe>
+            </section>
         </main>
-
     </div>
-
+    <script src="assets/js/navbar.js" defer></script>
 </body>
 </html>

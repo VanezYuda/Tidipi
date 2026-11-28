@@ -1,8 +1,13 @@
 .design-guide-section {
-  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 40px;
+  padding: 40px 24px;
+  scroll-margin-top: 150px; /* Menambahkan jarak scroll agar tidak tertutup header saat navigasi */
+  min-height: calc(85vh - 140px); /* vh = viewport height, 85% dari tinggi viewport dikurangi 140px untuk header dan footer */
   background-color: #F4F7FF;
-  padding: 80px 24px;
-  box-sizing: border-box;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--border-color, rgba(226, 232, 240, 0.8));
+  box-shadow: var(--shadow-md, 0 10px 25px -3px rgba(0, 0, 0, 0.1));
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 

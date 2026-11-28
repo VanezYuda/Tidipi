@@ -1,88 +1,98 @@
 <link rel="stylesheet" href="../assets/css/catalog.css">
-      <section class="catalog-section" id="katalog">
-        
-        <!-- Header Atas Katalog & Tombol Panah -->
-        <div class="catalog-header-wrapper">
-          <div class="catalog-title-area">
-            <h2>Katalog Produk &amp; Komponen Siap Cetak</h2>
-            <p>Pilihan model teruji yang siap dicetak untuk kebutuhan riset, otomasi, maupun media pembelajaran.</p>
-          </div>
 
-          <div style="display: flex; gap: 16px; align-items: center;">
-            <div class="catalog-top-pills">
-              <button class="pill-btn active">Maket Arsitektur</button>
-              <button class="pill-btn">Custom</button>
-            </div>
-            <div class="catalog-nav-arrows">
-              <button class="arrow-btn" aria-label="Sebelumnya">&larr;</button>
-              <button class="arrow-btn" aria-label="Selanjutnya">&rarr;</button>
-            </div>
-          </div>
-        </div>
+<section class="catalog-section" id="katalog" aria-labelledby="catalog-title">
+  <span class="catalog-decoration" aria-hidden="true"></span>
 
-        <!-- Tombol Filter Kategori (Tabs) -->
-        <div class="catalog-filter-tags">
-          <button class="filter-tag active">Semua Komponen</button>
-          <button class="filter-tag">Prototipe Mesin</button>
-          <button class="filter-tag">Gantungan Kunci</button>
-          <button class="filter-tag">Miniatur</button>
-        </div>
+  <div class="catalog-container">
+    <header class="catalog-heading">
+      <h2 id="catalog-title">Katalog Produk &amp; Komponen Siap Cetak</h2>
+      <p>Pilihan model teruji yang siap dicetak untuk kebutuhan riset, otomasi, maupun media pembelajaran.</p>
+    </header>
 
-        <!-- Grid Produk / Kartu Komponen -->
-        <div class="catalog-grid">
-          
-          <!-- Produk 1 -->
-          <article class="catalog-card">
-            <div>
-              <div class="catalog-card-img"></div>
-              <h3>Dudukan Mikroskop Digital</h3>
-              <p>Dudukan modular tahan getaran untuk mikroskop optik laboratorium biologi.</p>
-            </div>
-            <div class="catalog-card-footer">
-              <span class="price-label">Mulai Dari</span>
-              <div class="price-value">Rp 65.000</div>
-            </div>
-          </article>
+    <div class="catalog-grid" id="catalog-items" aria-label="Daftar produk"></div>
 
-          <!-- Produk 2 -->
-          <article class="catalog-card">
-            <div>
-              <div class="catalog-card-img"></div>
-              <h3>Planetary Gearbox Reducer</h3>
-              <p>Rasio reduksi 5:1 untuk motor stepper robotika mobilitas tinggi.</p>
-            </div>
-            <div class="catalog-card-footer">
-              <span class="price-label">Mulai Dari</span>
-              <div class="price-value">Rp 120.000</div>
-            </div>
-          </article>
+    <nav class="catalog-navigation" aria-label="Navigasi katalog">
+      <button class="catalog-arrow catalog-arrow-previous" type="button" aria-label="Produk sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <button class="catalog-arrow catalog-arrow-next" type="button" aria-label="Produk berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </nav>
+  </div>
+</section>
 
-          <!-- Produk 3 -->
-          <article class="catalog-card">
-            <div>
-              <div class="catalog-card-img"></div>
-              <h3>Case Sensor IoT Smart Farm</h3>
-              <p>Casing IP65 tahan panas dan hujan untuk monitoring lahan pertanian POLIJE.</p>
-            </div>
-            <div class="catalog-card-footer">
-              <span class="price-label">Mulai Dari</span>
-              <div class="price-value">Rp 48.000</div>
-            </div>
-          </article>
+<script type="module">
+  import { products } from '../assets/js/catalog-data.js';
+  import '../assets/js/product-card.js';
 
-          <!-- Produk 4 -->
-          <article class="catalog-card">
-            <div>
-              <div class="catalog-card-img"></div>
-              <h3>Human Heart Anatomical</h3>
-              <p>Model organ peraga interaktif dengan sambungan magnetik untuk praktikum.</p>
-            </div>
-            <div class="catalog-card-footer">
-              <span class="price-label">Mulai Dari</span>
-              <div class="price-value">Rp 145.000</div>
-            </div>
-          </article>
+  const catalog = document.querySelector('#catalog-items');
+  const productImage = '../assets/images/liberty-miniature.webp';
 
-        </div>
+  products.forEach((product) => {
+    const card = document.createElement('product-card');
+    card.setAttribute('name', product.name);
+    card.setAttribute('description', product.description);
+    card.setAttribute('image', productImage);
+    catalog.append(card);
+  });
 
-      </section>
+  const originalCards = [...catalog.children];
+  const makeClone = (card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.inert = true;
+    return clone;
+  };
+
+  const beforeCards = originalCards.map(makeClone);
+  const afterCards = originalCards.map(makeClone);
+  catalog.replaceChildren(...beforeCards, ...originalCards, ...afterCards);
+
+  const getScrollStep = () => {
+    const card = catalog.querySelector('product-card');
+    const gap = Number.parseFloat(getComputedStyle(catalog).columnGap) || 20;
+    return card ? card.getBoundingClientRect().width + gap : 300;
+  };
+
+  const getPageWidth = () => getScrollStep() * originalCards.length;
+  const normalizeCarouselPosition = () => {
+    const pageWidth = getPageWidth();
+    if (catalog.scrollLeft >= pageWidth * 2 - 2) {
+      catalog.scrollLeft -= pageWidth;
+    } else if (catalog.scrollLeft <= pageWidth / 2) {
+      catalog.scrollLeft += pageWidth;
+    }
+  };
+
+  requestAnimationFrame(() => {
+    catalog.style.scrollBehavior = 'auto';
+    catalog.scrollLeft = getPageWidth();
+    requestAnimationFrame(() => {
+      catalog.style.scrollBehavior = '';
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    catalog.style.scrollBehavior = 'auto';
+    catalog.scrollLeft = getPageWidth();
+    requestAnimationFrame(() => {
+      catalog.style.scrollBehavior = '';
+    });
+  });
+
+  let normalizeTimer;
+  catalog.addEventListener('scroll', () => {
+    window.clearTimeout(normalizeTimer);
+    normalizeTimer = window.setTimeout(normalizeCarouselPosition, 180);
+  });
+
+  const scrollToPosition = (left) => catalog.scrollTo({ left, behavior: 'smooth' });
+
+  document.querySelector('.catalog-arrow-previous').addEventListener('click', () => {
+    scrollToPosition(catalog.scrollLeft - getScrollStep());
+  });
+  document.querySelector('.catalog-arrow-next').addEventListener('click', () => {
+    scrollToPosition(catalog.scrollLeft + getScrollStep());
+  });
+</script>
