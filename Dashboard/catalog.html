@@ -1,136 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="../assets/css/catalog.css">
-</head>
-<body> 
-      <section class="catalog-section" id="katalog">
-        
-        <!-- Header Atas Katalog & Tombol Panah -->
-        <div class="catalog-header-wrapper">
-          <div class="catalog-title-area">
-            <h2>Katalog Produk &amp; Komponen Siap Cetak</h2>
-            <p>Pilihan model teruji yang siap dicetak untuk kebutuhan riset, otomasi, maupun media pembelajaran.</p>
-          </div>
+<link rel="stylesheet" href="../assets/css/catalog.css">
 
-          <div style="display: flex; gap: 16px; align-items: center;">
-            <div class="catalog-top-pills">
-             
-            </div>
-          </div>
-        </div>
+<section class="catalog-section" id="katalog" aria-labelledby="catalog-title">
+  <span class="catalog-decoration" aria-hidden="true"></span>
 
-       
-        <!-- Grid Produk / Kartu Komponen -->
-        <div class="catalog-grid">
-          
-          <!-- Produk 1 -->
-          <article class="catalog-card">
-            <div>
-              <img class="catalog-card-img" src="../assets/image/vtwin..jpg" alt="Vtwin">
-              <h3>Mesin V-Twin</h3>
-              <p>Cocok untuk pajangan estetik, visualisasi mekanika, pembuatan mold atau pattern.</p>
-            </div>
-            <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-            Pesan Via WhatsApp
-           </a>
-          </article>
+  <div class="catalog-container">
+    <header class="catalog-heading">
+      <h2 id="catalog-title">Katalog Produk &amp; Komponen Siap Cetak</h2>
+      <p>Pilihan model teruji yang siap dicetak untuk kebutuhan riset, otomasi, maupun media pembelajaran.</p>
+    </header>
 
-          <!-- Produk 2 -->
-          <article class="catalog-card">
-            <div>
-              <img class="catalog-card-img" src="../assets/image/cylinderpiston.jpg" alt="pistonsilinder">
-              <h3>Cylindrical Cam Piston</h3>
-              <p>Cocok untuk pajangan estetik, koleksi, edukasi mechanical, simulasi prototype</p>
-            </div>
-             <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-              Pesan Via WhatsApp
-            </a>
-          </article>
+    <div class="catalog-grid" id="catalog-items" aria-label="Daftar produk"></div>
 
-          <!-- Produk 3 -->
-          <article class="catalog-card">
-            <div>
-              <img class="catalog-card-img" src="../assets/image/rollermechanic.jpg" alt="rolermekanik">
-              <h3>Mekanisme Translasi Linear</h3>
-              <p>Cocok sebagai pajangan estetik, edukasi mechanical, simulasi prototype</p>
-            </div>
-            <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-              Pesan Via WhatsApp
-            </a>
-          </article>
+    <nav class="catalog-navigation" aria-label="Navigasi katalog">
+      <button class="catalog-arrow catalog-arrow-previous" type="button" aria-label="Produk sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <button class="catalog-arrow catalog-arrow-next" type="button" aria-label="Produk berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </nav>
+  </div>
+</section>
 
-          <!-- Produk 4 -->
-          <article class="catalog-card">
-            <div>
-              <img class="catalog-card-img" src="../assets/image/b2.jpg" alt="pesawatb2">
-              <h3>Pesawat B2 Spirit</h3>
-              <p>Cocok untuk pajangan estetik, koleksi, edukasi, simulasi prototype</p>
-            </div>
-             <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-              Pesan Via WhatsApp
-            </a>
-          </article>
+<script type="module">
+  import { products } from '../assets/js/catalog-data.js';
+  import '../assets/js/product-card.js';
 
-            <!-- Produk 5 -->
-          <article class="catalog-card">
-            <div>
-              <img class="catalog-card-img" src="../assets/image/liberty.jpg" alt="Liberty">
-              <h3>Monumen Patung Liberty</h3>
-              <p>Monumen iconic Amerika, cocok untuk hiasan estetik, koleksi.</p>
-            </div>
-             <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-              Pesan Via WhatsApp
-            </a>
-          </article>
+  const catalog = document.querySelector('#catalog-items');
+  const productImage = '../assets/images/liberty-miniature.webp';
 
-            <!-- Produk 6 -->
-          <article class="catalog-card">
-            <div>
-              <img class="catalog-card-img" src="../assets/image/planetarygear.jpg" alt="planetarygear">
-              <h3>Planetary Gear</h3>
-              <p>Cocok untuk pajangan estetik, koleksi, edukasi mechanical, simulai prototype</p>
-            </div>
-             <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-              Pesan Via WhatsApp
-            </a>
-          </article>
-          
-            <!-- Produk 7 -->
-          <article class="catalog-card">
-            <div>
-              <img class="catalog-card-img" src="../assets/image/singlecylinder.jpg" alt="singlesilinder">
-              <h3>Single Cylinder</h3>
-              <p>Model organ peraga interaktif dengan sambungan magnetik untuk praktikum.</p>
-            </div>
-             <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-              Pesan Via WhatsApp
-            </a>
-          </article>
+  products.forEach((product) => {
+    const card = document.createElement('product-card');
+    card.setAttribute('name', product.name);
+    card.setAttribute('description', product.description);
+    card.setAttribute('image', productImage);
+    catalog.append(card);
+  });
 
-            <!-- Produk 8-->
-          <article class="catalog-card">
-            <div>
-              <div class="catalog-card-img"></div>
-              <h3>Human Heart Anatomical</h3>
-              <p>Model organ peraga interaktif dengan sambungan magnetik untuk praktikum.</p>
-            </div>
-             <a class="wa-btn" target="_blank" href="https://wa.me/62812xxxxxxx?text=Halo,%20saya%20mau%20pesan%20Miniatur%20Patung%20Liberty">
-              Pesan Via WhatsApp
-            </a>
-          </article>
-        </div>
+  const originalCards = [...catalog.children];
+  const makeClone = (card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.inert = true;
+    return clone;
+  };
 
-        <!-- tombol panah (carousel) untuk geser geser ke kanan dan ke kiri -->
-          <div class="catalog-nav-arrows">
-          <button class="arrow-btn" id="prev" aria-label="Sebelumnya">&larr;</button>
-          <button class="arrow-btn" id="next" aria-label="Selanjutnya">&rarr;</button>
-        </div>
+  const beforeCards = originalCards.map(makeClone);
+  const afterCards = originalCards.map(makeClone);
+  catalog.replaceChildren(...beforeCards, ...originalCards, ...afterCards);
 
-      </section>
-    <script src="../assets/js/catalog.js"></script>
-  </body>
-</html>
+  const getScrollStep = () => {
+    const card = catalog.querySelector('product-card');
+    const gap = Number.parseFloat(getComputedStyle(catalog).columnGap) || 20;
+    return card ? card.getBoundingClientRect().width + gap : 300;
+  };
+
+  const getPageWidth = () => getScrollStep() * originalCards.length;
+  const normalizeCarouselPosition = () => {
+    const pageWidth = getPageWidth();
+    if (catalog.scrollLeft >= pageWidth * 2 - 2) {
+      catalog.scrollLeft -= pageWidth;
+    } else if (catalog.scrollLeft <= pageWidth / 2) {
+      catalog.scrollLeft += pageWidth;
+    }
+  };
+
+  requestAnimationFrame(() => {
+    catalog.style.scrollBehavior = 'auto';
+    catalog.scrollLeft = getPageWidth();
+    requestAnimationFrame(() => {
+      catalog.style.scrollBehavior = '';
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    catalog.style.scrollBehavior = 'auto';
+    catalog.scrollLeft = getPageWidth();
+    requestAnimationFrame(() => {
+      catalog.style.scrollBehavior = '';
+    });
+  });
+
+  let normalizeTimer;
+  catalog.addEventListener('scroll', () => {
+    window.clearTimeout(normalizeTimer);
+    normalizeTimer = window.setTimeout(normalizeCarouselPosition, 180);
+  });
+
+  const scrollToPosition = (left) => catalog.scrollTo({ left, behavior: 'smooth' });
+
+  document.querySelector('.catalog-arrow-previous').addEventListener('click', () => {
+    scrollToPosition(catalog.scrollLeft - getScrollStep());
+  });
+  document.querySelector('.catalog-arrow-next').addEventListener('click', () => {
+    scrollToPosition(catalog.scrollLeft + getScrollStep());
+  });
+</script>

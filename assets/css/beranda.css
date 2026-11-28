@@ -44,8 +44,8 @@ body {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding-left: 24px;
-    padding-right: 24px;
+  padding-left: clamp(18px, 4vw, 48px);
+  padding-right: clamp(18px, 4vw, 48px);
 }
 
 /* Topbar */
@@ -143,6 +143,62 @@ body {
   margin: 0 0 32px;
 }
 
+.tidipi-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 7px 12px;
+  border: 1px solid #d5edf7;
+  border-radius: 999px;
+  background: #f1fbff;
+  color: #31748f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.tidipi-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #06a6ce;
+  box-shadow: 0 0 0 4px rgba(6, 166, 206, 0.12);
+}
+
+.tidipi-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.tidipi-hero-highlights span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #e1edf3;
+  border-radius: 12px;
+  background: #fbfdff;
+  color: #40586a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tidipi-hero-highlights i {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2f8fb;
+  color: #0798b7;
+  font-size: 0.68rem;
+  font-style: normal;
+}
+
 .tidipi-hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -188,15 +244,191 @@ body {
   display: block;
 }
 
+tidipi-icon {
+  display: block;
+  width: 100%;
+  max-width: 476px;
+  justify-self: center;
+}
+
+.tidipi-hero-visual {
+  position: relative;
+  display: flex;
+  width: min(100%, 500px);
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+.tidipi-visual-chip {
+  position: absolute;
+  z-index: 2;
+  padding: 7px 11px;
+  border: 1px solid rgba(209, 232, 243, 0.95);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px rgba(35, 89, 122, 0.08);
+  color: #496678;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.tidipi-visual-chip-top {
+  top: 11%;
+  right: 0;
+}
+
+.tidipi-visual-chip-bottom {
+  bottom: 10%;
+  left: 0;
+}
+
+.tidipi-visual-dot {
+  position: absolute;
+  top: 6%;
+  left: 8%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7bd4e9;
+  box-shadow: 0 0 0 7px rgba(123, 212, 233, 0.14);
+}
+
+.tidipi-visual-cross {
+  position: absolute;
+  right: 9%;
+  bottom: 18%;
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+}
+
+.tidipi-visual-cross::before,
+.tidipi-visual-cross::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 2px;
+  background: #f0aa5b;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.tidipi-visual-cross::before {
+  width: 18px;
+  height: 3px;
+}
+
+.tidipi-visual-cross::after {
+  width: 3px;
+  height: 18px;
+}
+
+tidipi-icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Responsif */
 @media (max-width: 900px) {
-  .tidipi-nav {
-    display: none;
+  .tidipi-hero-wrapper {
+    padding-top: 106px;
   }
 
   .tidipi-hero-grid {
     grid-template-columns: 1fr;
-    padding-top: 40px;
-    text-align: left;
+    gap: 24px;
+    padding-top: 30px;
+    padding-bottom: 44px;
+  }
+
+  .tidipi-hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .tidipi-hero-highlights {
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  .tidipi-hero-title {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+  }
+
+  .tidipi-hero-desc {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .tidipi-hero-visual {
+    width: min(100%, 420px);
+  }
+
+  tidipi-icon {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .tidipi-hero-wrapper {
+    min-height: 100svh;
+    padding-top: 86px;
+  }
+
+  .tidipi-container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .tidipi-hero-grid {
+    gap: 18px;
+    padding-top: 24px;
+    padding-bottom: 36px;
+  }
+
+  .tidipi-hero-title {
+    margin-bottom: 14px;
+    font-size: clamp(1.8rem, 8vw, 2.3rem);
+    line-height: 1.12;
+  }
+
+  .tidipi-hero-desc {
+    max-width: 38rem;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .tidipi-hero-highlights {
+    gap: 7px;
+  }
+
+  .tidipi-hero-highlights span {
+    padding: 7px 9px;
+    font-size: 0.66rem;
+  }
+
+  .tidipi-hero-visual {
+    width: min(100%, 340px);
+  }
+
+  .tidipi-visual-chip {
+    padding: 6px 8px;
+    font-size: 0.55rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .tidipi-hero-title {
+    font-size: 1.7rem;
+  }
+
+  .tidipi-hero-desc {
+    font-size: 0.85rem;
   }
 }
