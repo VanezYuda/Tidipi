@@ -432,3 +432,11 @@ tidipi-icon svg {
     font-size: 0.85rem;
   }
 }
+
+.tidipi-hero-plane {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1000 / 640;
+  border: 0;
+}
