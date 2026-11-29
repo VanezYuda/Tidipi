@@ -425,3 +425,11 @@ body {
         font-size: 0.74rem;
     }
 }
+
+/* untuk mengatur ukuran logo */
+.brand img {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
