@@ -1,6 +1,7 @@
 class ProductCard extends HTMLElement {
   connectedCallback() {
     const name = this.getAttribute('name') ?? '';
+    const category = this.getAttribute('category') ?? 'Produk TIDIPI';
     const description = this.getAttribute('description') ?? '';
     const image = this.getAttribute('image') ?? '';
     const price = this.getAttribute('price') ?? 'Hubungi kami';
@@ -14,6 +15,7 @@ class ProductCard extends HTMLElement {
             <span class="catalog-card-badge">Siap dicetak</span>
           </div>
           <div class="catalog-card-details">
+            <span class="catalog-card-category">${category}</span>
             <h3>${name}</h3>
             <p>${description}</p>
             <strong class="catalog-card-price">${price}</strong>

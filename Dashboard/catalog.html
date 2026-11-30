@@ -30,13 +30,13 @@
   products.forEach((product) => {
     const card = document.createElement('product-card');
     card.setAttribute('name', product.name);
+    card.setAttribute('category', product.category);
     card.setAttribute('description', product.description);
     card.setAttribute('image', product.image || '../assets/images/liberty-miniature.webp');
     card.setAttribute('price', product.price);
     catalog.append(card);
   });
 
-  const originalCards = [...catalog.children];
   const previousButton = document.querySelector('.catalog-arrow-previous');
   const nextButton = document.querySelector('.catalog-arrow-next');
 

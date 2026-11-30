@@ -251,6 +251,13 @@ tidipi-icon {
   justify-self: center;
 }
 
+.tidipi-illustration-object {
+  display: block;
+  width: 100%;
+  aspect-ratio: 25 / 16;
+  border: 0;
+}
+
 .tidipi-hero-visual {
   position: relative;
   display: flex;
@@ -324,12 +331,6 @@ tidipi-icon {
 .tidipi-visual-cross::after {
   width: 3px;
   height: 18px;
-}
-
-tidipi-icon svg {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* Responsif */
