@@ -2,7 +2,7 @@
   width: 100%;
   margin-top: 0;
   padding: 40px 0;
-  background: #eff3fe;
+  background: var(--header-bg, #0da6d6);
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -25,14 +25,14 @@
 
 .tidipi-footer-brand h2 {
   margin: 0 0 12px;
-  color: #111a33;
+  color: #fff;
   font-weight: 700;
 }
 
 .tidipi-footer-brand p {
   max-width: 520px;
   margin: 0;
-  color: #4a5068;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .tidipi-footer-brand .tidipi-footer-copy {
@@ -50,14 +50,14 @@
 }
 
 .tidipi-footer-links a {
-  color: #4a5068;
+  color: #fff;
   font-weight: 600;
   text-decoration: none;
 }
 
 .tidipi-footer-links a:hover,
 .tidipi-footer-links a:focus-visible {
-  color: #111a33;
+  color: #102137;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
