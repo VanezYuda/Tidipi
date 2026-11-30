@@ -27,27 +27,18 @@
   import '../assets/js/product-card.js';
 
   const catalog = document.querySelector('#catalog-items');
-  const productImage = '../assets/images/liberty-miniature.webp';
-
   products.forEach((product) => {
     const card = document.createElement('product-card');
     card.setAttribute('name', product.name);
     card.setAttribute('description', product.description);
-    card.setAttribute('image', productImage);
+    card.setAttribute('image', product.image || '../assets/images/liberty-miniature.webp');
+    card.setAttribute('price', product.price);
     catalog.append(card);
   });
 
   const originalCards = [...catalog.children];
-  const makeClone = (card) => {
-    const clone = card.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.inert = true;
-    return clone;
-  };
-
-  const beforeCards = originalCards.map(makeClone);
-  const afterCards = originalCards.map(makeClone);
-  catalog.replaceChildren(...beforeCards, ...originalCards, ...afterCards);
+  const previousButton = document.querySelector('.catalog-arrow-previous');
+  const nextButton = document.querySelector('.catalog-arrow-next');
 
   const getScrollStep = () => {
     const card = catalog.querySelector('product-card');
@@ -55,44 +46,25 @@
     return card ? card.getBoundingClientRect().width + gap : 300;
   };
 
-  const getPageWidth = () => getScrollStep() * originalCards.length;
-  const normalizeCarouselPosition = () => {
-    const pageWidth = getPageWidth();
-    if (catalog.scrollLeft >= pageWidth * 2 - 2) {
-      catalog.scrollLeft -= pageWidth;
-    } else if (catalog.scrollLeft <= pageWidth / 2) {
-      catalog.scrollLeft += pageWidth;
-    }
+  const updateCatalogButtons = () => {
+    const maxScroll = catalog.scrollWidth - catalog.clientWidth;
+    previousButton.disabled = catalog.scrollLeft <= 1;
+    nextButton.disabled = catalog.scrollLeft >= maxScroll - 1;
   };
 
-  requestAnimationFrame(() => {
-    catalog.style.scrollBehavior = 'auto';
-    catalog.scrollLeft = getPageWidth();
-    requestAnimationFrame(() => {
-      catalog.style.scrollBehavior = '';
-    });
-  });
+  catalog.addEventListener('scroll', updateCatalogButtons, { passive: true });
+  window.addEventListener('resize', updateCatalogButtons);
+  requestAnimationFrame(updateCatalogButtons);
 
-  window.addEventListener('resize', () => {
-    catalog.style.scrollBehavior = 'auto';
-    catalog.scrollLeft = getPageWidth();
-    requestAnimationFrame(() => {
-      catalog.style.scrollBehavior = '';
-    });
-  });
+  const scrollToPosition = (left) => {
+    const maxScroll = catalog.scrollWidth - catalog.clientWidth;
+    catalog.scrollTo({ left: Math.max(0, Math.min(left, maxScroll)), behavior: 'smooth' });
+  };
 
-  let normalizeTimer;
-  catalog.addEventListener('scroll', () => {
-    window.clearTimeout(normalizeTimer);
-    normalizeTimer = window.setTimeout(normalizeCarouselPosition, 180);
-  });
-
-  const scrollToPosition = (left) => catalog.scrollTo({ left, behavior: 'smooth' });
-
-  document.querySelector('.catalog-arrow-previous').addEventListener('click', () => {
+  previousButton.addEventListener('click', () => {
     scrollToPosition(catalog.scrollLeft - getScrollStep());
   });
-  document.querySelector('.catalog-arrow-next').addEventListener('click', () => {
+  nextButton.addEventListener('click', () => {
     scrollToPosition(catalog.scrollLeft + getScrollStep());
   });
 </script>
