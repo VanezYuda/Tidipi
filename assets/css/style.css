@@ -199,6 +199,13 @@ body {
     }
 }
 
+@media (max-width: 1000px) {
+    #galeri,
+    #galeri .content-frame {
+        height: 1000px;
+    }
+}
+
 @media (max-width: 700px) {
     #tentang-kami,
     #tentang-kami .content-frame {
@@ -216,6 +223,11 @@ body {
     #katalog,
     #katalog .content-frame {
         height: 1000px;
+    }
+
+    #galeri,
+    #galeri .content-frame {
+        height: 1700px;
     }
 }
 
