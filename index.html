@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -9,9 +8,9 @@
         name="description"
         content="Layanan manufaktur aditif dan cetak 3D presisi tinggi dari TIDIPI."
     >
-
     <title>TIDIPI | Wujudkan Desain 3D Impianmu</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
 </head>
 
 <body>
@@ -20,20 +19,19 @@
 
         <!-- HEADER / NAVBAR -->
         <header class="site-header">
-
             <a class="brand" href="#beranda" aria-label="TIDIPI, beranda">
-                TIDIPI
+                <img src="assets/images/logolab3d.png" alt="Logo Tidipi">
             </a>
-
             <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
                 <a href="#beranda">Beranda</a>
                 <a href="#tentang-kami">Tentang Kami</a>
                 <a href="#katalog">Katalog</a>
                 <a href="#galeri">Galeri</a>
-                <a href="#review">Custom</a>
+                <a href="#custom">Custom</a>
                 <a href="#panduan">Panduan</a>
             </nav>
 
+            <!-- button untuk navbar humberger, ketika dibuka di hp/dengan layar terpisah -->
             <button
                 class="menu-toggle"
                 type="button"
@@ -44,7 +42,6 @@
                 <span></span>
                 <span></span>
             </button>
-
         </header>
 
         <!-- MAIN CONTENT -->
@@ -91,19 +88,11 @@
                 </iframe>
             </section>
 
-<<<<<<< HEAD
-            <!-- Review -->
-            <section id="review" class="content-section">
+            <!-- CUSTOM -->
+            <section id="custom" class="content-section">
                 <iframe
-                    src="Dashboard/review.html"
-                    title="Review TIDIPI"
-=======
-            <!-- PANDUAN -->
-            <section id="panduan" class="content-section">
-                <iframe
-                    src="Dashboard/panduan.html"
-                    title="Panduan TIDIPI"
->>>>>>> e911db3a58a0ba46026570709a918f6a2fa9f194
+                    src="Dashboard/custom.html"
+                    title="custom TIDIPI"
                     class="content-frame"
                     loading="lazy">
                 </iframe>
@@ -120,16 +109,33 @@
             </section>
 
             <!-- FOOTER -->
-            <section id="footer" class="content-section">
-                <iframe
-                    src="Dashboard/footeer.html"
-                    title="Footer TIDIPI"
-                    class="content-frame"
-                    loading="lazy">
-                </iframe>
-            </section>
+            <footer class="tidipi-footer">
+                <div class="tidipi-footer-inner">
+                    <div class="tidipi-footer-brand">
+                        <h2>TIDIPI POLIJE</h2>
+                        <p>
+                            Unit Teaching Factory Manufaktur Aditif &amp; Desain Produk
+                            Politeknik Negeri Jember. Menghubungkan inovasi kampus
+                            dengan standar manufaktur modern.
+                        </p>
+
+                        <p class="tidipi-footer-copy">
+                            © 2026 TIDIPI 3D Printing POLIJE. All rights reserved.
+                        </p>
+                    </div>
+
+                        <nav class="tidipi-footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Lab Guidelines</a>
+                        <a href="#">API Documentation</a>
+                        <a href="#">Contact Support</a>
+                        </nav>
+                </div>
+            </footer>
         </main>
     </div>
     <script src="assets/js/navbar.js" defer></script>
+    <script src="assets/js/catalog-data.js" defer></script>
 </body>
 </html>

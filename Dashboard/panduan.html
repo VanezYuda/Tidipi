@@ -1,6 +1,15 @@
-<link rel="stylesheet" href="../assets/css/panduan.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="../assets/css/panduan.css">
+</head>
+<body>
 
 <section class="design-guide-section" id="panduan-desain">
+
   <div class="design-guide-container">
 
     <!-- Header Section -->
@@ -11,7 +20,6 @@
 
     <!-- Grid Kartu Panduan -->
     <div class="design-guide-grid">
-
       <!-- Kartu 1 -->
       <article class="design-guide-card">
         <div class="design-guide-icon" aria-hidden="true">
@@ -22,9 +30,11 @@
             <path d="M17 8v3" />
           </svg>
         </div>
-        <h3>Tebal Dinding Minimal</h3>
-        <p>Disarankan ketebalan minimal dinding adalah 1.2 mm (3 perimeter nozzle 0.4 mm) agar struktur tahan deformasi termal dan beban mekanis.</p>
+        <h3>Alur Percetakan</h3>
+        <p>Desain 3D dibuat di software CAD, lalu parameter printer diatur di Slicer. 
+           Data dikirim lewat flashdisk atau wireless, kemudian dicetak lapis demi lapis.</p>
       </article>
+
 
       <!-- Kartu 2 -->
       <article class="design-guide-card">
@@ -36,9 +46,11 @@
             <path d="M8.5 14.5a6.5 6.5 0 0 0 7 0" />
           </svg>
         </div>
-        <h3>Aturan Sudut Overhang 45°</h3>
-        <p>Kemiringan lebih dari 45 derajat membutuhkan struktur support. Desain fillet atau chamfer landai untuk menghemat waktu dan bahan support.</p>
+        <h3>Material Support</h3>
+        <p>Pada kasus tertentu, material support diperlukan untuk menjaga akurasi hasil cetak.
+           Setelah dicetak, produk diperiksa kembali dan dirapikan melalui proses finishing bila perlu.</p>
       </article>
+
 
       <!-- Kartu 3 -->
       <article class="design-guide-card">
@@ -51,11 +63,13 @@
             <rect x="7.5" y="9" width="9" height="6" rx="1" />
           </svg>
         </div>
-        <h3>Toleransi Lubang &amp; Pin</h3>
-        <p>Untuk komponen yang dirakit (snap-fit atau bearing press-fit), berikan celah toleransi 0.2 mm hingga 0.3 mm pada model 3D CAD Anda.</p>
+        <h3>Spesifikasi Printer</h3>
+        <p>Bambu Labs PS2  dengan  sistem yang dapat menampung 4 filamen sekaligus dan mengatur kalibrasi sesuai dengan kebutuhan luaran warna, 
+          untuk mendapatkan waktu cetak yang efisien dan efektif.</p>
       </article>
 
     </div>
-
   </div>
 </section>
+</body>
+</html>
