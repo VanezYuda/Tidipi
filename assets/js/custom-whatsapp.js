@@ -1,3 +1,5 @@
+import { createWhatsAppUrl } from './whatsapp.js';
+
 const customOrderLink = document.querySelector('.steps-container .cta-button');
 
 if (customOrderLink) {
@@ -29,6 +31,6 @@ Lokasi pengiriman: [Kota/Kecamatan atau ambil di tempat]
 
 Mohon info estimasi harga, lama produksi, dan alur pembayarannya ya Kak. Terima kasih.`;
 
-    customOrderLink.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    customOrderLink.href = createWhatsAppUrl(message);
   });
 }
