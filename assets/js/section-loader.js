@@ -59,8 +59,9 @@ async function initializeSections() {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) {
       requestAnimationFrame(() => {
-        const headerHeight = document.querySelector('tidipi-navbar .site-header')?.offsetHeight ?? 0;
-        const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        const header = document.querySelector('tidipi-navbar .site-header');
+        const headerHeight = header?.getBoundingClientRect().height ?? 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
         window.scrollTo({ top, behavior: 'auto' });
       });
     }
