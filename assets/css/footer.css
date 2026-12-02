@@ -18,12 +18,19 @@
 
 .tidipi-footer-brand h2,
 .tidipi-footer-brand p,
+.tidipi-footer-contact h2,
 .tidipi-footer-links a {
   font-size: 16px;
   line-height: 1.6;
 }
 
 .tidipi-footer-brand h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.tidipi-footer-contact h2 {
   margin: 0 0 12px;
   color: #fff;
   font-weight: 700;
@@ -41,12 +48,11 @@
 }
 
 .tidipi-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 16px 28px;
+  display: grid;
+  gap: 8px;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .tidipi-footer-links a {
@@ -73,7 +79,48 @@
   }
 
   .tidipi-footer-links {
-    justify-content: flex-start;
-    gap: 12px 24px;
+    gap: 10px;
+  }
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 1100;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: #138b57;
+  box-shadow: 0 8px 24px rgba(15, 42, 34, 0.22);
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 42, 34, 0.28);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+@media (max-width: 420px) {
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
   }
 }
