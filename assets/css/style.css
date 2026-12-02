@@ -96,11 +96,16 @@ tidipi-navbar {
 }
 
 /* Efek Hover Tulisan */
-.main-nav a:hover,
 .main-nav a[aria-current="page"],
 .main-nav a[aria-current="location"] {
     color: #000000;
     font-weight: 600;
+}
+
+.main-nav a:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
 }
 
 /* Garis bawah navbar */
@@ -116,10 +121,20 @@ tidipi-navbar {
 }
 
 /* Garis muncul ketika cursor diarahkan */
-.main-nav a:hover::after,
 .main-nav a[aria-current="page"]::after,
 .main-nav a[aria-current="location"]::after {
     width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .main-nav a:hover {
+        color: #000000;
+        font-weight: 600;
+    }
+
+    .main-nav a:hover::after {
+        width: 100%;
+    }
 }
 
 .menu-toggle {
@@ -306,10 +321,14 @@ tidipi-footer {
         display: none;
     }
 
-    .main-nav a:hover,
     .main-nav a[aria-current="page"],
     .main-nav a[aria-current="location"] {
         color: #ffffff;
+    }
+
+    .main-nav a:active {
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.16);
     }
 
     .account-nav {

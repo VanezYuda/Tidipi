@@ -15,7 +15,7 @@ async function loadSection(name) {
 
   try {
     const sectionUrl = new URL(`./sections/${name}.html`, document.baseURI);
-    const response = await fetch(sectionUrl);
+    const response = await fetch(sectionUrl, { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     section.innerHTML = await response.text();
     section.dataset.loaded = 'true';
