@@ -1,0 +1,270 @@
+
+/* ===========================
+   STEPS CONTAINER
+=========================== */
+
+.steps-container {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 20px;
+}
+
+
+
+/* CARD KIRI DAN KANAN */
+.steps-container .step-card:not(.active) {
+    background: #ffffff;
+    padding: 22px 18px;
+    border: 1px solid #edf0f5;
+    border-radius: 22px;
+
+    box-shadow: 0 5px 15px rgba(25, 45, 80, 0.05);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* HOVER CARD KIRI DAN KANAN */
+.steps-container .step-card:not(.active):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(25, 45, 80, 0.10);
+}
+
+
+
+/* ===========================
+   CARD TENGAH / CUSTOM
+=========================== */
+
+.steps-container .step-card.active {
+    background: linear-gradient(
+        135deg,
+        #08a9d4,
+        #29afd5
+    );
+    color: #ffffff;
+    padding: 25px 22px;
+    border-radius: 22px;
+    min-height: 300px;
+    box-shadow: 0 12px 22px rgba(0, 160, 210, 0.25);
+    transform: scale(1.05);
+    position: relative;
+    z-index: 2;
+}
+
+/* ===========================
+   NOMOR CARD
+=========================== */
+
+.steps-container .step-badge {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #e5f0ff;
+    color: #2196f3;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    margin-bottom: 14px;
+}
+
+/* ===========================
+   JUDUL CARD KIRI DAN KANAN
+=========================== */
+
+.steps-container .step-title {
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 700;
+
+    color: #1c2b45;
+    margin-bottom: 10px;
+}
+
+/* ===========================
+   DESKRIPSI CARD KIRI DAN KANAN
+=========================== */
+
+.steps-container .step-description {
+    font-size: 11px;
+    line-height: 1.7;
+
+    color: #7b8494;
+}
+
+/* ===========================
+   BADGE LANGKAH UTAMA
+=========================== */
+
+.steps-container .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    background: rgba(255, 255, 255, 0.20);
+    color: #ffffff;
+
+    padding: 5px 10px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+.steps-container .pill-badge svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* ===========================
+   JUDUL CUSTOM
+=========================== */
+
+.steps-container .active-title {
+    text-align: center;
+
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+
+    margin-bottom: 20px;
+}
+
+/* ===========================
+   DESKRIPSI CUSTOM
+=========================== */
+
+.steps-container .active-description {
+    font-size: 11px;
+    line-height: 1.7;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    margin-bottom: 15px;
+}
+
+/* ===========================
+   G-CODE BOX
+=========================== */
+
+.steps-container .gcode-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 15px 12px;
+    min-height: 75px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* TEKS G-CODE */
+.steps-container .gcode-label {
+    display: block;
+
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.8);
+
+    margin-bottom: 4px;
+}
+
+.steps-container .gcode-heading {
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+/* ===========================
+   ICON G-CODE
+=========================== */
+
+.steps-container .gcode-icon {
+    width: 35px;
+    height: 35px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.steps-container .gcode-icon svg {
+    width: 17px;
+    height: 17px;
+
+    stroke: #08a9d4;
+}
+
+/* ===========================
+   CTA BUTTON
+=========================== */
+
+.steps-container .cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 15px ;
+    padding: 12px 15px;
+    background: #ffffff;
+    color: #08a9d4;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+/* ICON CTA */
+.steps-container .cta-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* HOVER CTA */
+.steps-container .cta-button:hover {
+    background: #eafaff;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.10);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 768px) {
+
+    .steps-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .steps-container .step-card.active {
+        transform: none;
+    }
+}
+
