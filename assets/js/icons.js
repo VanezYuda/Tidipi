@@ -1,5 +1,5 @@
 const iconAssets = {
-  hero: new URL('../images/pesawat3d.svg', document.currentScript.src).href,
+  hero: new URL('../images/pesawat3d.svg', import.meta.url).href,
 };
 
 class TidipiIcon extends HTMLElement {

@@ -1,70 +1,14 @@
-<link rel="stylesheet" href="../assets/css/catalog.css">
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0; url=../index.html#katalog">
+  <link rel="canonical" href="../index.html#katalog">
+  <title>Halaman dipindahkan | TIDIPI</title>
+</head>
+<body>
+  <p>Halaman ini telah dipindahkan. <a href="../index.html#katalog">Buka bagian Katalog</a>.</p>
+</body>
+</html>
 
-<section class="catalog-section" id="katalog" aria-labelledby="catalog-title">
-  <span class="catalog-decoration" aria-hidden="true"></span>
-
-  <div class="catalog-container">
-    <header class="catalog-heading">
-      <h2 id="catalog-title">Katalog Produk &amp; Komponen Siap Cetak</h2>
-      <p>Pilihan model teruji yang siap dicetak untuk kebutuhan riset, otomasi, maupun media pembelajaran.</p>
-    </header>
-
-    <div class="catalog-grid" id="catalog-items" aria-label="Daftar produk"></div>
-
-    <nav class="catalog-navigation" aria-label="Navigasi katalog">
-      <button class="catalog-arrow catalog-arrow-previous" type="button" aria-label="Produk sebelumnya">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-      </button>
-      <button class="catalog-arrow catalog-arrow-next" type="button" aria-label="Produk berikutnya">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-      </button>
-    </nav>
-  </div>
-</section>
-
-<script type="module">
-  import { products } from '../assets/js/catalog-data.js';
-  import '../assets/js/product-card.js';
-
-  const catalog = document.querySelector('#catalog-items');
-  products.forEach((product) => {
-    const card = document.createElement('product-card');
-    card.setAttribute('name', product.name);
-    card.setAttribute('category', product.category);
-    card.setAttribute('description', product.description);
-    card.setAttribute('image', product.image || '../assets/images/liberty-miniature.webp');
-    card.setAttribute('price', product.price);
-    catalog.append(card);
-  });
-
-  const previousButton = document.querySelector('.catalog-arrow-previous');
-  const nextButton = document.querySelector('.catalog-arrow-next');
-
-  const getScrollStep = () => {
-    const card = catalog.querySelector('product-card');
-    const gap = Number.parseFloat(getComputedStyle(catalog).columnGap) || 20;
-    return card ? card.getBoundingClientRect().width + gap : 300;
-  };
-
-  const updateCatalogButtons = () => {
-    const maxScroll = catalog.scrollWidth - catalog.clientWidth;
-    previousButton.disabled = catalog.scrollLeft <= 1;
-    nextButton.disabled = catalog.scrollLeft >= maxScroll - 1;
-  };
-
-  catalog.addEventListener('scroll', updateCatalogButtons, { passive: true });
-  window.addEventListener('resize', updateCatalogButtons);
-  requestAnimationFrame(updateCatalogButtons);
-
-  const scrollToPosition = (left) => {
-    const maxScroll = catalog.scrollWidth - catalog.clientWidth;
-    catalog.scrollTo({ left: Math.max(0, Math.min(left, maxScroll)), behavior: 'smooth' });
-  };
-
-  previousButton.addEventListener('click', () => {
-    scrollToPosition(catalog.scrollLeft - getScrollStep());
-  });
-  nextButton.addEventListener('click', () => {
-    scrollToPosition(catalog.scrollLeft + getScrollStep());
-  });
-</script>

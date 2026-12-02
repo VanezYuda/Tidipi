@@ -1,10 +1,17 @@
 import { createWhatsAppUrl } from './whatsapp.js';
 
-const customOrderLink = document.querySelector('.steps-container .cta-button');
+export function initCustomWhatsApp(section) {
+  const orderLink = section.querySelector('.cta-button');
+  if (!orderLink || orderLink.dataset.ready === 'true') return;
+  orderLink.dataset.ready = 'true';
 
-if (customOrderLink) {
-  customOrderLink.addEventListener('click', () => {
-    const hour = new Date().getHours();
+  orderLink.addEventListener('click', () => {
+    const hour = Number(new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour: 'numeric',
+      hour12: false,
+    }).format(new Date()));
+
     const greeting = hour >= 4 && hour < 11
       ? 'pagi'
       : hour >= 11 && hour < 15
@@ -31,6 +38,6 @@ Lokasi pengiriman: [Kota/Kecamatan atau ambil di tempat]
 
 Mohon info estimasi harga, lama produksi, dan alur pembayarannya ya Kak. Terima kasih.`;
 
-    customOrderLink.href = createWhatsAppUrl(message);
+    orderLink.href = createWhatsAppUrl(message);
   });
 }
