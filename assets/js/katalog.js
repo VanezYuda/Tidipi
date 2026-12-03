@@ -98,6 +98,33 @@
     }
 
     wadah.innerHTML = daftarProduk.map(buatKartu).join('');
+    siapkanGambarKartu(wadah);
+  }
+
+  function siapkanGambarKartu(wadah) {
+    const daftarGambar = Array.from(wadah.querySelectorAll('.catalog-card-img img'));
+    const jumlahKartuAwal = window.innerWidth <= 600 ? 2 : window.innerWidth <= 1200 ? 2 : 4;
+
+    daftarGambar.forEach(function (gambar, index) {
+      // Kartu awal langsung dimuat supaya foto yang terlihat tidak menunggu lazy-load.
+      gambar.loading = index < jumlahKartuAwal ? 'eager' : 'lazy';
+      gambar.decoding = 'async';
+      gambar.addEventListener('error', function () {
+        if (gambar.dataset.fallbackUsed !== 'true') {
+          console.error('[Katalog] Gambar gagal dimuat: ' + gambar.src + '. Memakai gambar cadangan.');
+          gambar.dataset.fallbackUsed = 'true';
+          gambar.src = './assets/images/liberty-miniature.webp';
+          return;
+        }
+
+        console.error('[Katalog] Gambar cadangan juga gagal dimuat: ' + gambar.src);
+        gambar.hidden = true;
+        const pesan = document.createElement('span');
+        pesan.className = 'catalog-image-fallback-label';
+        pesan.textContent = 'Foto produk belum tersedia';
+        gambar.parentElement.append(pesan);
+      });
+    });
   }
 
   function aktifkanDragMouse() {
