@@ -10,9 +10,13 @@ function escapeHTML(value) {
 class ProductCard extends HTMLElement {
   connectedCallback() {
     const name = this.getAttribute('name')?.trim() || CATALOG_CONFIG.productNameFallback;
-    const category = this.getAttribute('category') ?? 'Produk TIDIPI';
-    const description = this.getAttribute('description') ?? '';
-    const image = this.getAttribute('image') ?? '';
+    const category = this.getAttribute('category')?.trim() || 'Produk TIDIPI';
+    const description = this.getAttribute('description')?.trim()
+      || 'Deskripsi produk belum tersedia. Silakan hubungi admin untuk informasi.';
+    const image = this.getAttribute('image')?.trim() || './assets/images/liberty-miniature.webp';
+    if (!this.getAttribute('description')?.trim()) {
+      console.warn(`[Katalog] Deskripsi untuk “${name}” tidak tersedia; teks cadangan digunakan.`);
+    }
     const orderUrl = createWhatsAppUrl(CATALOG_CONFIG.productMessage(name));
 
     this.innerHTML = `

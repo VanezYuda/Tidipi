@@ -4,32 +4,109 @@ import { createWhatsAppUrl } from './whatsapp.js';
 import './product-card.js';
 
 const DRAG_THRESHOLD = 5;
+const CATALOG_FALLBACK = 'Informasi katalog belum tersedia. Silakan hubungi admin TIDIPI melalui WhatsApp.';
+
+function setText(section, selector, value, fallback) {
+  const element = section.querySelector(selector);
+  if (!element) {
+    console.error(`[Katalog] Elemen ${selector} tidak ditemukan; teks tidak dapat ditampilkan.`);
+    if (!section.querySelector('.catalog-fallback')) {
+      const fallbackMessage = document.createElement('p');
+      fallbackMessage.className = 'catalog-fallback';
+      fallbackMessage.setAttribute('role', 'status');
+      fallbackMessage.textContent = fallback;
+      (section.querySelector('.catalog-container') || section).prepend(fallbackMessage);
+    }
+    return null;
+  }
+
+  if (typeof value !== 'string' || !value.trim()) {
+    console.warn(`[Katalog] Data untuk ${selector} kosong; teks cadangan digunakan.`);
+    element.textContent = fallback;
+  } else {
+    element.textContent = value;
+  }
+  return element;
+}
 
 export function initCatalog(section) {
+  if (!section) {
+    console.error('[Katalog] Section tidak ditemukan; katalog tidak dapat dimuat.');
+    return;
+  }
+
   const catalog = section.querySelector('#catalog-items');
   const hint = section.querySelector('[data-catalog-scroll-hint]');
   const hintText = section.querySelector('[data-scroll-hint-text]');
   const progress = section.querySelector('[data-catalog-progress]');
   const progressThumb = progress?.querySelector('.catalog-progress-thumb');
 
-  if (!catalog || catalog.dataset.ready === 'true') return;
+  if (!catalog) {
+    console.error('[Katalog] Elemen #catalog-items tidak ditemukan. Periksa sections/katalog.html.');
+    const fallback = document.createElement('p');
+    fallback.className = 'catalog-fallback';
+    fallback.setAttribute('role', 'alert');
+    fallback.textContent = CATALOG_FALLBACK;
+    section.append(fallback);
+    return;
+  }
+  if (catalog.dataset.ready === 'true') return;
   catalog.dataset.ready = 'true';
 
   // Kartu dibuat dari data agar daftar produk mudah diperbarui.
-  products.forEach((product) => {
+  if (!Array.isArray(products) || products.length === 0) {
+    console.error('[Katalog] Data produk kosong atau bukan array dari assets/js/catalog-data.js.');
+    const fallback = document.createElement('p');
+    fallback.className = 'catalog-fallback';
+    fallback.setAttribute('role', 'status');
+    fallback.textContent = CATALOG_FALLBACK;
+    catalog.append(fallback);
+  }
+
+  (Array.isArray(products) ? products : []).forEach((product, index) => {
+    if (!product || typeof product !== 'object') {
+      console.error(`[Katalog] Data produk ke-${index + 1} tidak valid; kartu cadangan ditampilkan.`);
+      product = {};
+    }
+
+    const name = typeof product.name === 'string' && product.name.trim()
+      ? product.name.trim()
+      : `Produk TIDIPI ${index + 1}`;
+    const category = typeof product.category === 'string' && product.category.trim()
+      ? product.category.trim()
+      : 'Produk TIDIPI';
+    const description = typeof product.description === 'string' && product.description.trim()
+      ? product.description.trim()
+      : 'Deskripsi produk belum tersedia. Silakan hubungi admin untuk informasi.';
+    const image = typeof product.image === 'string' && product.image.trim()
+      ? product.image.trim()
+      : './assets/images/liberty-miniature.webp';
+    const hasCompleteProductData = ['name', 'category', 'description', 'image']
+      .every((key) => typeof product[key] === 'string' && product[key].trim());
+    if (!hasCompleteProductData) {
+      console.warn(`[Katalog] Data produk “${name}” tidak lengkap; nilai cadangan digunakan.`);
+    }
+
     const card = document.createElement('product-card');
-    card.setAttribute('name', product.name ?? '');
-    card.setAttribute('category', product.category ?? '');
-    card.setAttribute('description', product.description ?? '');
-    card.setAttribute('image', product.image || './assets/images/liberty-miniature.webp');
+    card.setAttribute('name', name);
+    card.setAttribute('category', category);
+    card.setAttribute('description', description);
+    card.setAttribute('image', image);
     catalog.append(card);
   });
 
-  section.querySelector('[data-catalog-intro]').textContent = CATALOG_CONFIG.intro;
-  section.querySelector('[data-order-heading]').textContent = CATALOG_CONFIG.orderHeading;
+  setText(section, '[data-catalog-intro]', CATALOG_CONFIG.intro, CATALOG_FALLBACK);
+  setText(section, '[data-order-heading]', CATALOG_CONFIG.orderHeading, 'Cara Memesan');
   section.querySelectorAll('[data-order-step]').forEach((step, index) => {
-    step.textContent = CATALOG_CONFIG.orderSteps[index] ?? '';
+    if (!CATALOG_CONFIG.orderSteps?.[index]) {
+      console.warn(`[Katalog] Langkah pemesanan ke-${index + 1} kosong; teks cadangan digunakan.`);
+    }
+    step.textContent = CATALOG_CONFIG.orderSteps?.[index]
+      || `Hubungi admin TIDIPI untuk informasi langkah pemesanan ${index + 1}.`;
   });
+  if (!Array.isArray(CATALOG_CONFIG.orderSteps) || CATALOG_CONFIG.orderSteps.length === 0) {
+    console.error('[Katalog] orderSteps tidak tersedia di assets/js/catalog-config.js.');
+  }
   if (hintText) hintText.textContent = CATALOG_CONFIG.scrollHint;
 
   const generalLink = section.querySelector('[data-catalog-general-whatsapp]');
@@ -37,6 +114,8 @@ export function initCatalog(section) {
     generalLink.href = createWhatsAppUrl(CATALOG_CONFIG.generalMessage);
     const generalButtonLabel = generalLink.querySelector('[data-general-button-label]');
     if (generalButtonLabel) generalButtonLabel.textContent = CATALOG_CONFIG.generalButtonLabel;
+  } else {
+    console.error('[Katalog] Tombol WhatsApp umum tidak ditemukan di sections/katalog.html.');
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

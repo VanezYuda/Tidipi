@@ -1,43 +1,37 @@
-const iconAssets = {
-  hero: new URL('../images/pesawat3d.svg', import.meta.url).href,
-};
+// Komponen kecil untuk ilustrasi SVG.
+(function () {
+  'use strict';
 
-class TidipiIcon extends HTMLElement {
-  static observedAttributes = ['name', 'title', 'class'];
+  const asetIkon = {
+    hero: './assets/images/pesawat3d.svg',
+  };
 
-  connectedCallback() {
-    this.render();
-  }
-
-  attributeChangedCallback() {
-    if (this.isConnected) this.render();
-  }
-
-  render() {
-    const assetUrl = iconAssets[this.getAttribute('name')];
-
-    if (!assetUrl) {
-      this.replaceChildren();
-      console.warn(`Ilustrasi "${this.getAttribute('name')}" tidak ditemukan.`);
-      return;
+  class TidipiIcon extends HTMLElement {
+    connectedCallback() {
+      this.render();
     }
 
-    const illustration = document.createElement('object');
-    illustration.className = `${this.getAttribute('class') || ''} tidipi-illustration-object`.trim();
-    illustration.type = 'image/svg+xml';
-    illustration.data = assetUrl;
-    illustration.setAttribute('role', 'img');
-    illustration.setAttribute(
-      'aria-label',
-      this.getAttribute('title') || 'Ilustrasi pesawat 3D bergerak'
-    );
-    illustration.setAttribute('tabindex', '-1');
-    illustration.textContent = 'Ilustrasi pesawat 3D';
+    render() {
+      const urlAset = asetIkon[this.getAttribute('name')];
+      if (!urlAset) {
+        this.replaceChildren();
+        console.warn('[Ikon] Nama ilustrasi tidak dikenal: ' + this.getAttribute('name'));
+        return;
+      }
 
-    this.replaceChildren(illustration);
+      const ilustrasi = document.createElement('object');
+      ilustrasi.className = (this.getAttribute('class') || '') + ' tidipi-illustration-object';
+      ilustrasi.type = 'image/svg+xml';
+      ilustrasi.data = urlAset;
+      ilustrasi.setAttribute('role', 'img');
+      ilustrasi.setAttribute('aria-label', this.getAttribute('title') || 'Ilustrasi pesawat 3D');
+      ilustrasi.setAttribute('tabindex', '-1');
+      ilustrasi.textContent = 'Ilustrasi pesawat 3D';
+      this.replaceChildren(ilustrasi);
+    }
   }
-}
 
-if (!customElements.get('tidipi-icon')) {
-  customElements.define('tidipi-icon', TidipiIcon);
-}
+  if (!customElements.get('tidipi-icon')) {
+    customElements.define('tidipi-icon', TidipiIcon);
+  }
+}());
