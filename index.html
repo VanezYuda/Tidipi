@@ -1,141 +1,63 @@
 <!doctype html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <meta
-        name="description"
-        content="Layanan manufaktur aditif dan cetak 3D presisi tinggi dari TIDIPI."
-    >
-    <title>TIDIPI | Wujudkan Desain 3D Impianmu</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/footer.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TIDIPI Politeknik Negeri Jember menyediakan layanan cetak 3D, prototipe, komponen kustom, dan konsultasi manufaktur aditif.">
+  <meta name="theme-color" content="#0da6d6">
+  <title>TIDIPI | Layanan Cetak 3D Politeknik Negeri Jember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/footer.css">
+  <link rel="stylesheet" href="./assets/css/beranda.css">
+  <link rel="stylesheet" href="./assets/css/about.css">
+  <link rel="stylesheet" href="./assets/css/catalog.css">
+  <link rel="stylesheet" href="./assets/css/galeri.css">
+  <link rel="stylesheet" href="./assets/css/custom.css">
+  <link rel="stylesheet" href="./assets/css/panduan.css">
 </head>
-
 <body>
+  <noscript>
+    <p class="section-load-error">Aktifkan JavaScript untuk memuat konten halaman TIDIPI.</p>
+  </noscript>
+  <p id="file-protocol-warning" class="section-load-error" role="alert" hidden>
+    Halaman section memakai fetch() dan tidak bisa dimuat dari file://. Buka folder proyek dengan Live Server di VS Code.
+  </p>
+  <tidipi-navbar></tidipi-navbar>
 
-    <div class="page-shell" id="beranda">
+  <main class="main-content" id="main-content">
+    <section id="beranda" class="page-section tidipi-hero-wrapper" aria-label="Beranda TIDIPI" data-section="beranda">
+      <p class="section-loading">Memuat beranda…</p>
+    </section>
+    <section id="tentang-kami" class="page-section tentang-kami-section" aria-labelledby="tentang-kami-title" data-section="tentang-kami">
+      <p class="section-loading">Memuat informasi tentang TIDIPI…</p>
+    </section>
+    <section id="katalog" class="page-section catalog-section" aria-labelledby="catalog-title" data-section="katalog">
+      <p class="section-loading">Memuat katalog…</p>
+    </section>
+    <section id="galeri" class="page-section galeri-section" aria-labelledby="galeri-title" data-section="galeri">
+      <p class="section-loading">Memuat galeri…</p>
+    </section>
+    <section id="custom" class="page-section steps-container" aria-label="Layanan cetak 3D custom" data-section="custom">
+      <p class="section-loading">Memuat layanan custom…</p>
+    </section>
+    <section id="panduan" class="page-section guide-page" aria-label="Panduan desain dan pemesanan" data-section="panduan">
+      <p class="section-loading">Memuat panduan…</p>
+    </section>
+  </main>
 
-        <!-- HEADER / NAVBAR -->
-        <header class="site-header">
-            <a class="brand" href="#beranda" aria-label="TIDIPI, beranda">
-                <img src="assets/images/logolab3d.png" alt="Logo Tidipi">
-            </a>
-            <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
-                <a href="#beranda">Beranda</a>
-                <a href="#tentang-kami">Tentang Kami</a>
-                <a href="#katalog">Katalog</a>
-                <a href="#galeri">Galeri</a>
-                <a href="#custom">Custom</a>
-                <a href="#panduan">Panduan</a>
-            </nav>
+  <tidipi-footer></tidipi-footer>
 
-            <!-- button untuk navbar humberger, ketika dibuka di hp/dengan layar terpisah -->
-            <button
-                class="menu-toggle"
-                type="button"
-                aria-label="Buka menu navigasi"
-                aria-expanded="false"
-                aria-controls="main-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </header>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <!-- BERANDA -->
-            <section id="beranda-content" class="content-section">
-                <iframe
-                    src="Dashboard/beranda.html"
-                    title="Halaman Beranda TIDIPI"
-                    class="content-frame"
-                    loading="eager">
-                </iframe>
-            </section>
-
-            <!-- TENTANG KAMI -->
-            <section id="tentang-kami" class="content-section">
-                <iframe
-                    src="Dashboard/about.html"
-                    title="Tentang Kami TIDIPI"
-                    class="content-frame"
-                    scrolling="no"
-                    loading="lazy">
-                </iframe>
-            </section>
-
-            <!-- KATALOG -->
-            <section id="katalog" class="content-section">
-                <iframe
-                    src="Dashboard/catalog.html"
-                    title="Katalog TIDIPI"
-                    class="content-frame"
-                    loading="lazy">
-                </iframe>
-            </section>
-
-            <!-- GALERI -->
-            <section id="galeri" class="content-section">
-                <iframe
-                    src="Dashboard/galeri.html"
-                    title="Galeri TIDIPI"
-                    class="content-frame"
-                    loading="lazy">
-                </iframe>
-            </section>
-
-            <!-- CUSTOM -->
-            <section id="custom" class="content-section">
-                <iframe
-                    src="Dashboard/custom.html"
-                    title="custom TIDIPI"
-                    class="content-frame"
-                    loading="lazy">
-                </iframe>
-            </section>
-
-            <!-- PANDUAN -->
-            <section id="panduan" class="content-section">
-                <iframe
-                    src="Dashboard/panduan.html"
-                    title="Panduan TIDIPI"
-                    class="content-frame"
-                    loading="lazy">
-                </iframe>
-            </section>
-
-            <!-- FOOTER -->
-            <footer class="tidipi-footer">
-                <div class="tidipi-footer-inner">
-                    <div class="tidipi-footer-brand">
-                        <h2>TIDIPI POLIJE</h2>
-                        <p>
-                            Unit Teaching Factory Manufaktur Aditif &amp; Desain Produk
-                            Politeknik Negeri Jember. Menghubungkan inovasi kampus
-                            dengan standar manufaktur modern.
-                        </p>
-
-                        <p class="tidipi-footer-copy">
-                            © 2026 TIDIPI 3D Printing POLIJE. All rights reserved.
-                        </p>
-                    </div>
-
-                    <nav class="tidipi-footer-links" aria-label="Tautan footer">
-                        <a href="#">Privacy Policy</a>
-                        <a href="#">Terms of Service</a>
-                        <a href="#">Lab Guidelines</a>
-                        <a href="#">API Documentation</a>
-                        <a href="#">Contact Support</a>
-                    </nav>
-                </div>
-            </footer>
-        </main>
-    </div>
-    <script src="assets/js/section-frames.js" defer></script>
-    <script src="assets/js/navbar.js" defer></script>
+  <script type="module" src="./assets/js/icons.js"></script>
+  <script type="module" src="./assets/js/navbar.js"></script>
+  <script type="module" src="./assets/js/footer.js"></script>
+  <script type="module" src="./assets/js/section-loader.js"></script>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelector('#file-protocol-warning').hidden = false;
+    }
+  </script>
 </body>
 </html>

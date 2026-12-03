@@ -1,95 +1,14 @@
-<link rel="stylesheet" href="../assets/css/galeri.css">
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0; url=../index.html#galeri">
+  <link rel="canonical" href="../index.html#galeri">
+  <title>Halaman dipindahkan | TIDIPI</title>
+</head>
+<body>
+  <p>Halaman ini telah dipindahkan. <a href="../index.html#galeri">Buka bagian Galeri</a>.</p>
+</body>
+</html>
 
-<section class="galeri-section" id="galeri" aria-labelledby="galeri-title">
-  <span class="galeri-decoration galeri-decoration-dot" aria-hidden="true"></span>
-  <span class="galeri-decoration galeri-decoration-ring" aria-hidden="true"></span>
-  <span class="galeri-decoration galeri-decoration-small-dot" aria-hidden="true"></span>
-  <span class="galeri-decoration galeri-decoration-square" aria-hidden="true"></span>
-
-  <header class="galeri-header">
-    <span class="galeri-pill-tag">GALERI &amp; INSPIRASI PROYEK</span>
-    <h2 id="galeri-title">Galeri</h2>
-  </header>
-
-  <div class="galeri-grid">
-    <article class="galeri-card">
-      <div class="galeri-card-image">
-        <img src="../assets/images/galeri-v-twin.jpg" alt="Model mesin V-Twin hasil cetak 3D" loading="lazy">
-      </div>
-      <div class="galeri-card-body"><h3>Mesin V-Twin</h3></div>
-    </article>
-
-    <article class="galeri-card">
-      <div class="galeri-card-image">
-        <img src="../assets/images/galeri-mesin-roll.jpg" alt="Prototipe mesin roll hasil cetak 3D" loading="lazy">
-      </div>
-      <div class="galeri-card-body"><h3>Mesin Roll</h3></div>
-    </article>
-
-    <article class="galeri-card">
-      <div class="galeri-card-image">
-        <img src="../assets/images/galeri-piston.jpg" alt="Model mekanisme piston hasil cetak 3D" loading="lazy">
-      </div>
-      <div class="galeri-card-body"><h3>Piston</h3></div>
-    </article>
-
-    <article class="galeri-card">
-      <div class="galeri-card-image">
-        <img src="../assets/images/galeri-b2-spirit.png" alt="Model pesawat B-2 Spirit hasil cetak 3D" loading="lazy">
-      </div>
-      <div class="galeri-card-body"><h3>Pesawat B-2 Spirit</h3></div>
-    </article>
-  </div>
-</section>
-
-<script>
-  const galleryTrack = document.querySelector('.galeri-grid');
-  const galleryPrevious = document.querySelector('.galeri-arrow-previous');
-  const galleryNext = document.querySelector('.galeri-arrow-next');
-
-  const galleryStep = () => {
-    const card = galleryTrack.querySelector('.galeri-card');
-    return card ? card.getBoundingClientRect().width + Number.parseFloat(getComputedStyle(galleryTrack).gap) : 320;
-  };
-
-  const updateGalleryArrows = () => {
-    const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth;
-    galleryPrevious.disabled = galleryTrack.scrollLeft <= 1;
-    galleryNext.disabled = galleryTrack.scrollLeft >= maxScroll - 1;
-  };
-
-  galleryPrevious.addEventListener('click', () => {
-    galleryTrack.scrollBy({ left: -galleryStep(), behavior: 'smooth' });
-  });
-  galleryNext.addEventListener('click', () => {
-    galleryTrack.scrollBy({ left: galleryStep(), behavior: 'smooth' });
-  });
-  galleryTrack.addEventListener('scroll', updateGalleryArrows, { passive: true });
-  window.addEventListener('resize', updateGalleryArrows);
-  updateGalleryArrows();
-
-  let dragStartX = 0;
-  let dragStartScroll = 0;
-  let isDragging = false;
-
-  galleryTrack.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    isDragging = true;
-    dragStartX = event.clientX;
-    dragStartScroll = galleryTrack.scrollLeft;
-    galleryTrack.classList.add('is-dragging');
-    galleryTrack.setPointerCapture(event.pointerId);
-  });
-
-  galleryTrack.addEventListener('pointermove', (event) => {
-    if (!isDragging) return;
-    galleryTrack.scrollLeft = dragStartScroll - (event.clientX - dragStartX);
-  });
-
-  const stopGalleryDrag = () => {
-    isDragging = false;
-    galleryTrack.classList.remove('is-dragging');
-  };
-  galleryTrack.addEventListener('pointerup', stopGalleryDrag);
-  galleryTrack.addEventListener('pointercancel', stopGalleryDrag);
-</script>
