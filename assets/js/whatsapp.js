@@ -1,6 +1,6 @@
-export const WHATSAPP_NUMBER = '6285113138805';
+import { CATALOG_CONFIG } from './catalog-config.js';
 
 export function createWhatsAppUrl(message) {
   const encodedMessage = encodeURIComponent(message.trim());
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+  return `https://wa.me/${CATALOG_CONFIG.whatsappNumber}?text=${encodedMessage}`;
 }

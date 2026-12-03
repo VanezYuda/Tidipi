@@ -13,7 +13,6 @@ class TidipiNavbar extends HTMLElement {
           <a href="#tentang-kami">Tentang Kami</a>
           <a href="#katalog">Katalog</a>
           <a href="#galeri">Galeri</a>
-          <a href="#custom">Custom</a>
           <a href="#panduan">Panduan</a>
         </nav>
         <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="main-nav">

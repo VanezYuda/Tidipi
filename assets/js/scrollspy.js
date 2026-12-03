@@ -23,7 +23,7 @@ export function initScrollspy() {
     if (visibleSections[0]) setActiveLink(visibleSections[0].target.id);
   }, {
     root: null,
-    rootMargin: `-${header.offsetHeight + 12}px 0px -55% 0px`,
+    rootMargin: `-${header.offsetHeight}px 0px -55% 0px`,
     threshold: 0,
   });
 

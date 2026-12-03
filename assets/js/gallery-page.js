@@ -1,4 +1,7 @@
-export function initGallery(section) {
+(function () {
+  'use strict';
+
+function initGallery(section) {
   const track = section.querySelector('.galeri-grid');
   const previousButton = section.querySelector('.galeri-arrow-previous');
   const nextButton = section.querySelector('.galeri-arrow-next');
@@ -49,3 +52,6 @@ export function initGallery(section) {
   track.addEventListener('pointerup', stopDragging);
   track.addEventListener('pointercancel', stopDragging);
 }
+
+initGallery(document.querySelector('.galeri-section'));
+}());
