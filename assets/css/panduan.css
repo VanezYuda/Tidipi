@@ -1,24 +1,16 @@
-/* * memilih semua elemen, ::before dan ::after memilih elemen pseudo.
-border-box membuat lebar elemen sudah termasuk padding dan border. Tanpa ini, elemen bisa jadi lebih lebar dari yang dihitung dan layout mudah berantakan. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* margin dan padding: 0 menghapus jarak bawaan browser.
-font-family memakai Plus Jakarta Sans. Kalau tidak tersedia, browser pakai font cadangan berikutnya (Inter, lalu font sistem). */
 html,
 body {
   margin: 0;
   padding: 0;
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
-/* max-width: 1600px membatasi lebar maksimal supaya tidak terlalu melebar di layar besar.
-margin: 0 auto membuat wadah berada di tengah layar.
-padding: 48px 32px memberi ruang dalam: 48px atas-bawah, 32px kiri-kanan.
-background: #f4f7ff adalah warna biru sangat muda sebagai latar.
-border, border-radius, dan box-shadow memberi garis tipis, sudut membulat, dan bayangan. Nilai var(--nama, cadangan) artinya "pakai variabel ini kalau ada, kalau tidak pakai nilai cadangannya". */
+
 .guide-page {
   max-width: 1600px;
   margin: 0 auto;
@@ -29,9 +21,7 @@ border, border-radius, dan box-shadow memberi garis tipis, sudut membulat, dan b
   box-shadow: var(--shadow-md, 0 10px 25px -3px rgba(0, 0, 0, 0.1));
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
-/* 
-Membatasi isi di lebar 1120px dan menengahkannya.
-Latar, border, dan bayangan dibuat kosong supaya tidak dobel dengan wadah .guide-page */
+
 .design-guide-section,
 .order-guide-section {
   max-width: 1120px;
@@ -43,9 +33,6 @@ Latar, border, dan bayangan dibuat kosong supaya tidak dobel dengan wadah .guide
   box-shadow: none;
 }
 
-/* .design-guide-section { scroll-margin-top: 0; } mengatur jarak saat halaman meluncur ke bagian ini lewat menu. Nilai 0 berarti tidak ada jarak tambahan.
-.order-guide-section (margin, padding, border atas) khusus untuk bagian panduan pemesanan, bukan kartu desain.
-.design-guide-container { max-width: 1120px; margin: 0 auto; } adalah pembungkus lagi yang menjaga isi tetap di tengah dengan lebar maksimal 1120px. */
 .design-guide-section {
   scroll-margin-top: 0;
 }
@@ -61,20 +48,12 @@ Latar, border, dan bayangan dibuat kosong supaya tidak dobel dengan wadah .guide
   margin: 0 auto;
 }
 
-/* Teks rata tengah, lebar dibatasi 760px agar deskripsi tidak terlalu panjang ke samping.
-margin: 0 auto 36px berarti atas 0, kiri-kanan otomatis (tengah), bawah 36px sebagai jarak ke kartu. */
 .design-guide-header {
   text-align: center;
   max-width: 760px;
   margin: 0 auto 36px;
 }
 
-/* color: #0f172a adalah biru gelap hampir hitam.
-clamp(min, ideal, max) membuat ukuran font fleksibel: minimal 1.75rem, maksimal 2.25rem, dan di antaranya mengikuti 3% lebar layar.
-font-weight: 700 membuat huruf tebal.
-line-height: 1.3 mengatur jarak antar baris.
-letter-spacing: -0.025em merapatkan huruf sedikit agar judul terlihat modern.
-margin: 0 0 12px hanya memberi jarak 12px di bawah judul. */
 .design-guide-header h1,
 .design-guide-header h2 {
   color: #0f172a;
@@ -92,10 +71,6 @@ margin: 0 0 12px hanya memberi jarak 12px di bawah judul. */
   margin: 0;
 }
 
-/* display: grid mengaktifkan tata letak grid.
-repeat(auto-fit, minmax(min(100%, 240px), 1fr)) artinya: buat kolom sebanyak yang muat, lebar tiap kolom minimal 240px (atau 100% kalau layar sangat sempit), dan sisanya dibagi rata (1fr). Karena itu kartu otomatis berjajar 3 di layar lebar.
-gap: 24px memberi jarak antar kartu.
-align-items: stretch membuat tinggi semua kartu sama dalam satu baris. */
 .order-guide-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -144,26 +119,25 @@ align-items: stretch membuat tinggi semua kartu sama dalam satu baris. */
 
 .design-guide-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); /*misal cuma mau 2 card bisa diganti dengan repeat(2, minmax(0, 1fr)); dan dibagian iindex.htmlnya hapus 1 article aja*/ 
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 24px;
   align-items: stretch;
 }
 
 .design-guide-card {
   display: flex;
-  flex-direction: column; /* Isi kartu disusun vertikal (ikon, judul, paragraf) dan rata ke kiri. */
+  flex-direction: column;
   align-items: flex-start;
-  min-height: 250px; /* Tinggi minimal kartu 250px, dengan ruang dalam 28px di semua sisi. */
+  min-height: 250px;
   padding: 28px;
-  background: #fff; /* Latar putih dengan garis tepi tipis. */
-  border: 1px solid rgba(226, 232, 240, 0.8); 
-  border-radius: 22px; /* membuat sudut lengkung */
+  background: #fff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 22px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   text-align: left;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Hover effect ketika kursor diletakkan di card panduannya */
 .design-guide-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
@@ -201,7 +175,7 @@ align-items: stretch membuat tinggi semua kartu sama dalam satu baris. */
   line-height: 1.75;
   margin: 0;
 }
-/* ketika layar lebih kecil dari 900px, maka tampilan panduan akan menyesuaikan agar tetap nyaman dilihat di perangkat tablet */
+
 @media (max-width: 900px) {
   .order-guide-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -212,7 +186,6 @@ align-items: stretch membuat tinggi semua kartu sama dalam satu baris. */
   }
 }
 
-/*ketika layar lebih kecil dari 640px, maka tampilan panduan akan menyesuaikan agar tetap nyaman dilihat di perangkat mobile*/
 @media (max-width: 640px) {
   .guide-page {
     padding: 36px 20px;
@@ -247,3 +220,4 @@ align-items: stretch membuat tinggi semua kartu sama dalam satu baris. */
     padding: 24px;
   }
 }
+
