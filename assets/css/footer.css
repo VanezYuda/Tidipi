@@ -1,82 +1,126 @@
-
-/* Footer TIDIPI */
 .tidipi-footer {
-  position: static;
   width: 100%;
-  background: #eff3fe;
-  padding: 30px 0;
   margin-top: 0;
+  padding: 40px 0;
+  background: var(--header-bg, #0da6d6);
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .tidipi-footer-inner {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 0 24px;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
+  align-items: start;
   gap: 48px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-/* Brand */
+.tidipi-footer-brand h2,
+.tidipi-footer-brand p,
+.tidipi-footer-contact h2,
+.tidipi-footer-links a {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
 .tidipi-footer-brand h2 {
-  font-size: 22px;
+  margin: 0 0 12px;
+  color: #fff;
   font-weight: 700;
-  color: #111a33;
-  letter-spacing: -0.5px;
-  margin: 0 0 4px;
+}
+
+.tidipi-footer-contact h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-weight: 700;
 }
 
 .tidipi-footer-brand p {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #4a5068;
-  max-width: 430px;
+  max-width: 520px;
   margin: 0;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .tidipi-footer-brand .tidipi-footer-copy {
-  font-size: 10.5px;
+  margin-top: 20px;
   font-weight: 600;
-  line-height: 1.4;
-  margin-top: 18px;
-  max-width: 440px;
 }
 
-/* Links */
 .tidipi-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: flex-start;
-  gap: 30px 28px;
-  padding-top: 20px;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .tidipi-footer-links a {
-  font-size: 11px;
+  color: #fff;
   font-weight: 600;
-  color: #4a5068;
   text-decoration: none;
-  letter-spacing: 0.2px;
 }
 
 .tidipi-footer-links a:hover,
 .tidipi-footer-links a:focus-visible {
-  color: #111a33;
+  color: #102137;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Responsive */
 @media (max-width: 760px) {
+  .tidipi-footer {
+    padding: 36px 0;
+  }
+
   .tidipi-footer-inner {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
   .tidipi-footer-links {
-    justify-content: flex-start;
-    padding-top: 0;
-    gap: 16px 24px;
+    gap: 10px;
+  }
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 1100;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: #138b57;
+  box-shadow: 0 8px 24px rgba(15, 42, 34, 0.22);
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 42, 34, 0.28);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+@media (max-width: 420px) {
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
   }
 }

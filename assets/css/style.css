@@ -10,7 +10,7 @@ html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 :root {
@@ -30,11 +30,11 @@ html, body {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px; 
+  scroll-padding-top: var(--navbar-height, 68px);
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: #ffff;
   color: var(--text-dark);
   line-height: 1.6;
@@ -43,19 +43,23 @@ body {
 /* ========================================
    HEADER / NAVBAR FIXED
 ======================================== */
+tidipi-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
 .site-header {
     width: 100%;
-    height: 80px;
+    height: 68px;
     background-color: var(--header-bg);
     display: grid;
-    grid-template-columns: 200px 1fr 200px;
+    grid-template-columns: auto 1fr;
     align-items: center;
     padding: 0 48px;
     box-sizing: border-box;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
+    position: relative;
+    z-index: auto;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     margin: 0;
 }
@@ -77,7 +81,8 @@ body {
     display: flex;
     align-items: center;
     gap: 32px;
-    margin: 0 auto;
+    justify-self: end;
+    margin: 0;
 }
 
 .main-nav a {
@@ -91,10 +96,16 @@ body {
 }
 
 /* Efek Hover Tulisan */
-.main-nav a:hover,
-.main-nav a[aria-current="page"] {
+.main-nav a[aria-current="page"],
+.main-nav a[aria-current="location"] {
     color: #000000;
     font-weight: 600;
+}
+
+.main-nav a:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
 }
 
 /* Garis bawah navbar */
@@ -110,9 +121,20 @@ body {
 }
 
 /* Garis muncul ketika cursor diarahkan */
-.main-nav a:hover::after,
-.main-nav a[aria-current="page"]::after {
+.main-nav a[aria-current="page"]::after,
+.main-nav a[aria-current="location"]::after {
     width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .main-nav a:hover {
+        color: #000000;
+        font-weight: 600;
+    }
+
+    .main-nav a:hover::after {
+        width: 100%;
+    }
 }
 
 .menu-toggle {
@@ -131,92 +153,28 @@ body {
     padding: 0;
 }
 
-/* ========================================
-   CONTENT SECTION
-======================================== */
-
-.content-section {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    border: none;
+.page-section {
+    scroll-margin-top: 0;
 }
 
-/* ========================================
-   IFRAME CONTENT
-======================================== */
-
-.content-frame {
+tidipi-navbar,
+tidipi-footer {
     display: block;
-
-    width: 100%;
-    height: 850px;
-
-    border: none;
-    margin: 0;
-    padding: 0;
-
-    overflow: hidden;
 }
 
-/* Tentang Kami memakai tinggi section-nya sendiri; lingkaran dibuat di halaman
-   induk supaya dapat melewati batas iframe dan menyatu dengan section berikutnya. */
-#tentang-kami {
-    position: relative;
-    z-index: 1;
-    height: 100vh;
-    min-height: 620px;
-    overflow: visible;
+.section-loading,
+.section-load-error {
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 20px;
+    color: #334155;
+    text-align: center;
 }
 
-#tentang-kami .content-frame {
-    height: 100vh;
-    min-height: 620px;
-    overflow: hidden;
-}
-
-#tentang-kami::after {
-    position: absolute;
-    z-index: 2;
-    right: -42px;
-    bottom: -36px;
-    width: 132px;
-    height: 132px;
-    border-radius: 50%;
-    background: rgba(70, 190, 228, 0.3);
-    content: "";
-    pointer-events: none;
-}
-
-/* ========================================
-   DESKTOP
-======================================== */
-
-@media (min-width: 1024px) {
-    .content-frame {
-        width: 100%;
-        height: 850px;
-    }
-}
-
-@media (max-width: 700px) {
-    #tentang-kami,
-    #tentang-kami .content-frame {
-        height: 100vh;
-        min-height: 720px;
-    }
-
-    #tentang-kami::after {
-        right: -28px;
-        bottom: -26px;
-        width: 100px;
-        height: 100px;
-    }
-
-    #katalog,
-    #katalog .content-frame {
-        height: 1000px;
-    }
+.section-load-error {
+    border: 1px solid #f3c3c3;
+    border-radius: 12px;
+    background: #fff5f5;
 }
 
 
@@ -302,7 +260,7 @@ body {
 @media (min-width: 1440px) {
     .site-header {
         padding: 0 6%;
-        height: 80px;
+        height: 68px;
     }
 
     .brand {
@@ -319,9 +277,13 @@ body {
 }
 
 @media (max-width: 900px) {
+    :root {
+        --navbar-height: 64px;
+    }
+
     .site-header {
-        height: 72px;
-        grid-template-columns: minmax(0, 1fr) auto auto;
+        height: 64px;
+        grid-template-columns: minmax(0, 1fr) auto;
         gap: 12px;
         padding: 0 22px;
     }
@@ -359,9 +321,14 @@ body {
         display: none;
     }
 
-    .main-nav a:hover,
-    .main-nav a[aria-current="page"] {
+    .main-nav a[aria-current="page"],
+    .main-nav a[aria-current="location"] {
         color: #ffffff;
+    }
+
+    .main-nav a:active {
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.16);
     }
 
     .account-nav {
