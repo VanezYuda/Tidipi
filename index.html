@@ -1,197 +1,382 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TIDIPI Politeknik Negeri Jember menyediakan layanan cetak 3D, prototipe, komponen kustom, dan konsultasi manufaktur aditif.">
-  <meta name="theme-color" content="#0da6d6">
-  <title>TIDIPI | Layanan Cetak 3D Politeknik Negeri Jember</title>
-  <link rel="icon" type="image/png" href="./assets/images/logolab3d.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <link rel="stylesheet" href="./assets/css/footer.css">
-  <link rel="stylesheet" href="./assets/css/beranda.css">
-  <link rel="stylesheet" href="./assets/css/about.css">
-  <link rel="stylesheet" href="./assets/css/catalog.css">
-  <link rel="stylesheet" href="./assets/css/galeri.css">
-  <link rel="stylesheet" href="./assets/css/custom.css">
-  <link rel="stylesheet" href="./assets/css/panduan.css">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="TIDIPI Politeknik Negeri Jember menyediakan layanan cetak 3D, prototipe, komponen kustom, dan konsultasi manufaktur aditif."
+    />
+    <meta name="theme-color" content="#0da6d6" />
+    <title>TIDIPI | Layanan Cetak 3D Politeknik Negeri Jember</title>
+    <link rel="icon" type="image/png" href="./assets/images/logolab3d.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/footer.css" />
+    <link rel="stylesheet" href="./assets/css/beranda.css" />
+    <link rel="stylesheet" href="./assets/css/about.css" />
+    <link rel="stylesheet" href="./assets/css/catalog.css" />
+    <link rel="stylesheet" href="./assets/css/galeri.css" />
+    <link rel="stylesheet" href="./assets/css/custom.css" />
+    <link rel="stylesheet" href="./assets/css/panduan.css" />
 
-  <!-- Script defer dieksekusi berurutan setelah HTML selesai diparse. -->
-  <script defer src="./assets/js/catalog-data.js"></script>
-  <script defer src="./assets/js/components/navbar.js"></script>
-  <script defer src="./assets/js/components/footer.js"></script>
-  <script defer src="./assets/js/icons.js"></script>
-  <script defer src="./assets/js/katalog.js"></script>
-  <script defer src="./assets/js/gallery-page.js"></script>
-  <script defer src="./assets/js/navigasi.js"></script>
-</head>
-<body>
-  <noscript><p class="section-load-error">Aktifkan JavaScript untuk menggunakan navigasi dan katalog TIDIPI.</p></noscript>
+    <!-- Script defer dieksekusi berurutan setelah HTML selesai diparse. -->
+    <script defer src="./assets/js/catalog-data.js"></script>
+    <script defer src="./assets/js/components/navbar.js"></script>
+    <script defer src="./assets/js/components/footer.js"></script>
+    <script defer src="./assets/js/icons.js"></script>
+    <script defer src="./assets/js/katalog.js"></script>
+    <script defer src="./assets/js/gallery-page.js"></script>
+    <script defer src="./assets/js/navigasi.js"></script>
+  </head>
+  <body>
+    <noscript
+      ><p class="section-load-error">
+        Aktifkan JavaScript untuk menggunakan navigasi dan katalog TIDIPI.
+      </p></noscript
+    >
 
-  <tidipi-navbar></tidipi-navbar>
+    <tidipi-navbar></tidipi-navbar>
 
-  <main class="main-content" id="main-content">
-    <!-- ===== SECTION BERANDA ===== -->
-    <section id="beranda" class="page-section tidipi-hero-wrapper" aria-label="Beranda TIDIPI">
-      <div class="tidipi-container tidipi-hero-grid">
-        <div class="tidipi-hero-content">
-          <h1 class="tidipi-hero-title">Wujudkan Desain 3D Impianmu Bersama TIDIPI!</h1>
-          <p class="tidipi-hero-desc">
-            Layanan manufaktur aditif &amp; cetak 3D untuk prototipe, riset rekayasa,
-            dan komponen manufaktur industri, yang dikelola oleh Politeknik Negeri Jember.
-          </p>
-          <div class="tidipi-hero-highlights" aria-label="Keunggulan layanan">
-            <span><i aria-hidden="true">&#10003;</i> Prototipe cepat</span>
-            <span><i aria-hidden="true">&#10003;</i> Desain kustom</span>
-            <span><i aria-hidden="true">&#10003;</i> Hasil presisi</span>
+    <main class="main-content" id="main-content">
+      <!-- ===== SECTION BERANDA ===== -->
+      <section
+        id="beranda"
+        class="page-section tidipi-hero-wrapper"
+        aria-label="Beranda TIDIPI"
+      >
+        <div class="tidipi-container tidipi-hero-grid">
+          <div class="tidipi-hero-content">
+            <h1 class="tidipi-hero-title">
+              Wujudkan Desain 3D Impianmu Bersama TIDIPI!
+            </h1>
+            <p class="tidipi-hero-desc">
+              Layanan manufaktur aditif &amp; cetak 3D untuk prototipe, riset
+              rekayasa, dan komponen manufaktur industri, yang dikelola oleh
+              Politeknik Negeri Jember.
+            </p>
+            <div class="tidipi-hero-highlights" aria-label="Keunggulan layanan">
+              <span><i aria-hidden="true">&#10003;</i> Prototipe cepat</span>
+              <span><i aria-hidden="true">&#10003;</i> Desain kustom</span>
+              <span><i aria-hidden="true">&#10003;</i> Hasil presisi</span>
+            </div>
           </div>
-        </div>
-        <div class="tidipi-hero-visual" aria-hidden="true">
-          <tidipi-icon name="hero" class="tidipi-illustration"></tidipi-icon>
-          <span class="tidipi-visual-dot"></span>
-          <span class="tidipi-visual-cross"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION TENTANG KAMI ===== -->
-    <section id="tentang-kami" class="page-section tentang-kami-section" aria-labelledby="tentang-kami-title">
-      <span class="about-decoration about-decoration-circle" aria-hidden="true"></span>
-      <span class="about-decoration about-decoration-dot" aria-hidden="true"></span>
-      <span class="about-decoration about-decoration-ring" aria-hidden="true"></span>
-      <span class="about-decoration about-decoration-square" aria-hidden="true"></span>
-      <div class="about-container">
-        <div class="about-photo-wrap">
-          <img class="about-photo" src="./assets/images/Tefa3dprintingabout.jpg" alt="Kegiatan TEFA 3D Printing bersama mahasiswa dan instruktur" loading="lazy">
-        </div>
-        <div class="about-copy">
-          <h2 id="tentang-kami-title">Tentang Kami</h2>
-          <p>
-            TEFA 3D Printing Jurusan Teknik telah menghasilkan berbagai produk inovatif
-            yang dimanfaatkan untuk kebutuhan prototipe cepat, kustomisasi produk, dan
-            produksi komponen kompleks. Teknologi ini membantu mengurangi biaya produksi
-            dan waktu pengerjaan, sekaligus menjadi alat yang fleksibel untuk berbagai
-            industri termasuk kesehatan, pendidikan, dan manufaktur. TEFA 3D Printing
-            memberikan solusi dan layanan kepada pelanggan dengan dukungan perangkat lunak
-            dan peralatan manufaktur modern.
-          </p>
-          <div class="about-stats" aria-label="Statistik TEFA 3D Printing">
-            <div class="about-stat"><strong>100+</strong><span>Produk Dicetak</span></div>
-            <div class="about-stat"><strong>50+</strong><span>Pelanggan</span></div>
-            <div class="about-stat"><strong>3</strong><span>Sektor Industri</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION KATALOG ===== -->
-    <section id="katalog" class="page-section catalog-section" aria-labelledby="catalog-title">
-      <span class="catalog-decoration" aria-hidden="true"></span>
-      <div class="catalog-container">
-        <header class="catalog-heading">
-          <h2 id="catalog-title">Katalog Produk &amp; Komponen Siap Cetak</h2>
-          <p>Harga menyesuaikan ukuran, bahan, dan tingkat kesulitan model. Hubungi admin untuk penawaran terbaik.</p>
-        </header>
-        <div class="catalog-grid" id="catalog-items" role="region" aria-label="Katalog produk" tabindex="0">
-          <p class="catalog-fallback">Katalog sedang dimuat. Aktifkan JavaScript untuk melihat produk.</p>
-        </div>
-        <section class="catalog-order-guide" aria-labelledby="catalog-order-title">
-          <h3 id="catalog-order-title">Cara Memesan</h3>
-          <ol class="catalog-order-steps">
-            <li><span aria-hidden="true">1</span><p>Pilih produk yang kamu inginkan.</p></li>
-            <li><span aria-hidden="true">2</span><p>Klik tombol WhatsApp untuk menghubungi admin.</p></li>
-            <li><span aria-hidden="true">3</span><p>Kirim ukuran atau file desain yang tersedia.</p></li>
-            <li><span aria-hidden="true">4</span><p>Terima penawaran harga dan estimasi pengerjaan.</p></li>
-          </ol>
-        </section>
-        <div class="catalog-general-contact">
-          <a class="catalog-general-button" data-general-whatsapp target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.6 6L0 24l6.4-1.7a11.9 11.9 0 0 0 5.7 1.5h.1C18.7 23.8 24 18.5 24 12c0-3.2-1.2-6.2-3.5-8.5ZM12.1 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.5-9.9 10-9.9a9.8 9.8 0 0 1 7 2.9 9.8 9.8 0 0 1 2.9 7c0 5.4-4.5 9.9-9.9 9.9Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
-            <span data-general-label>Punya desain sendiri? Konsultasi gratis</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION GALERI ===== -->
-    <section id="galeri" class="page-section galeri-section" aria-labelledby="galeri-title">
-      <span class="galeri-decoration galeri-decoration-dot" aria-hidden="true"></span>
-      <span class="galeri-decoration galeri-decoration-ring" aria-hidden="true"></span>
-      <span class="galeri-decoration galeri-decoration-small-dot" aria-hidden="true"></span>
-      <span class="galeri-decoration galeri-decoration-square" aria-hidden="true"></span>
-      <header class="galeri-header">
-        <span class="galeri-pill-tag">GALERI &amp; INSPIRASI PROYEK</span>
-        <h2 id="galeri-title">Galeri</h2>
-      </header>
-      <div class="galeri-grid" id="galeri-items">
-        <article class="galeri-card"><div class="galeri-card-image"><img src="./assets/images/galeri-v-twin.jpg" alt="Model mesin V-Twin hasil cetak 3D" loading="lazy"></div><div class="galeri-card-body"><h3>Mesin V-Twin</h3></div></article>
-        <article class="galeri-card"><div class="galeri-card-image"><img src="./assets/images/galeri-mesin-roll.jpg" alt="Prototipe mesin roll hasil cetak 3D" loading="lazy"></div><div class="galeri-card-body"><h3>Mesin Roll</h3></div></article>
-        <article class="galeri-card"><div class="galeri-card-image"><img src="./assets/images/galeri-piston.jpg" alt="Model mekanisme piston hasil cetak 3D" loading="lazy"></div><div class="galeri-card-body"><h3>Piston</h3></div></article>
-        <article class="galeri-card"><div class="galeri-card-image"><img src="./assets/images/galeri-b2-spirit.png" alt="Model pesawat B-2 Spirit hasil cetak 3D" loading="lazy"></div><div class="galeri-card-body"><h3>Pesawat B-2 Spirit</h3></div></article>
-        <article class="galeri-card"><div class="galeri-card-image"><img src="./assets/images/galeri-piston.jpg" alt="Model mekanisme piston hasil cetak 3D" loading="lazy"></div><div class="galeri-card-body"><h3>Piston</h3></div></article>
-        <article class="galeri-card"><div class="galeri-card-image"><img src="./assets/images/galeri-b2-spirit.png" alt="Model pesawat B-2 Spirit hasil cetak 3D" loading="lazy"></div><div class="galeri-card-body"><h3>Pesawat B-2 Spirit</h3></div></article>
-      </div>
-      <nav class="galeri-navigation" aria-label="Navigasi galeri">
-      </nav>    
-    </section>
-    
-    <!-- ===== SECTION PANDUAN ===== -->
-    <section id="panduan" class="page-section guide-page" aria-label="Panduan desain dan pemesanan">
-      <section class="design-guide-section" aria-labelledby="design-guide-title">
-        <div class="design-guide-container">
-          <header class="design-guide-header">
-            <h2 id="design-guide-title">Panduan Desain &amp; Karakteristik Material</h2>
-            <p>Tips teknis untuk membantu memastikan hasil cetak kuat, presisi, dan sesuai kebutuhan.</p>
-          </header>
-          <div class="design-guide-grid">
-            <article class="design-guide-card">
-              <div class="design-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5" /><path d="M7 8v3M12 8v4M17 8v3" /></svg></div>
-              <h3>Alur Percetakan</h3>
-              <p>Desain 3D dibuat di software CAD, lalu parameter printer diatur di slicer. Data dikirim untuk dicetak lapis demi lapis.</p>
-            </article>
-            <article class="design-guide-card">
-              <div class="design-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5" /><path d="M11 6.5 6 19M13 6.5 18 19M8.5 14.5a6.5 6.5 0 0 0 7 0" /></svg></div>
-              <h3>Material Support</h3>
-              <p>Bagian yang menggantung atau memiliki detail rumit mungkin memerlukan support sementara agar tetap terbentuk saat dicetak. Setelah proses cetak selesai, support dilepas, lalu permukaan dan detail produk diperiksa serta dirapikan sesuai kebutuhan finishing.</p>
-            </article>
-            <article class="design-guide-card">
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-              <div class="design-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H4v2M18 4h2v2M6 20H4v-2M18 20h2v-2" /><rect x="7.5" y="9" width="9" height="6" rx="1" /></svg></div>
-              <h3>Spesifikasi Printer</h3>
-              <p>Spesifikasi printer memengaruhi ukuran, detail, dan pilihan warna hasil cetak. Pengaturan printer disesuaikan dengan desain serta material agar proses pencetakan berjalan efisien dan hasilnya sesuai kebutuhan.</p>
-            </article>
+          <div class="tidipi-hero-visual" aria-hidden="true">
+            <tidipi-icon name="hero" class="tidipi-illustration"></tidipi-icon>
+            <span class="tidipi-visual-dot"></span>
+            <span class="tidipi-visual-cross"></span>
           </div>
         </div>
       </section>
-    </section>
-  </main>
 
-  <tidipi-footer></tidipi-footer>
-</body>
+      <!-- ===== SECTION TENTANG KAMI ===== -->
+      <section
+        id="tentang-kami"
+        class="page-section tentang-kami-section"
+        aria-labelledby="tentang-kami-title"
+      >
+        <span
+          class="about-decoration about-decoration-circle"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="about-decoration about-decoration-dot"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="about-decoration about-decoration-ring"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="about-decoration about-decoration-square"
+          aria-hidden="true"
+        ></span>
+        <div class="about-container">
+          <div class="about-photo-wrap">
+            <img
+              class="about-photo"
+              src="./assets/images/Tefa3dprintingabout.jpg"
+              alt="Kegiatan TEFA 3D Printing bersama mahasiswa dan instruktur"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-copy">
+            <h2 id="tentang-kami-title">Tentang Kami</h2>
+            <p>
+              TEFA 3D Printing Jurusan Teknik telah menghasilkan berbagai produk
+              inovatif yang dimanfaatkan untuk kebutuhan prototipe cepat,
+              kustomisasi produk, dan produksi komponen kompleks. Teknologi ini
+              membantu mengurangi biaya produksi dan waktu pengerjaan, sekaligus
+              menjadi alat yang fleksibel untuk berbagai industri termasuk
+              kesehatan, pendidikan, dan manufaktur. TEFA 3D Printing memberikan
+              solusi dan layanan kepada pelanggan dengan dukungan perangkat
+              lunak dan peralatan manufaktur modern.
+            </p>
+            <div class="about-stats" aria-label="Statistik TEFA 3D Printing">
+              <div class="about-stat">
+                <strong>100+</strong><span>Produk Dicetak</span>
+              </div>
+              <div class="about-stat">
+                <strong>50+</strong><span>Pelanggan</span>
+              </div>
+              <div class="about-stat">
+                <strong>3</strong><span>Sektor Industri</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION KATALOG ===== -->
+      <section
+        id="katalog"
+        class="page-section catalog-section"
+        aria-labelledby="catalog-title"
+      >
+        <span class="catalog-decoration" aria-hidden="true"></span>
+        <div class="catalog-container">
+          <header class="catalog-heading">
+            <h2 id="catalog-title">Katalog Produk &amp; Komponen Siap Cetak</h2>
+            <p>
+              Harga menyesuaikan ukuran, bahan, dan tingkat kesulitan model.
+              Hubungi admin untuk penawaran terbaik.
+            </p>
+          </header>
+          <div
+            class="catalog-grid"
+            id="catalog-items"
+            role="region"
+            aria-label="Katalog produk"
+            tabindex="0"
+          >
+            <p class="catalog-fallback">
+              Katalog sedang dimuat. Aktifkan JavaScript untuk melihat produk.
+            </p>
+          </div>
+          <section
+            class="catalog-order-guide"
+            aria-labelledby="catalog-order-title"
+          >
+            <h3 id="catalog-order-title">Cara Memesan</h3>
+            <ol class="catalog-order-steps">
+              <li>
+                <span aria-hidden="true">1</span>
+                <p>Pilih produk yang kamu inginkan.</p>
+              </li>
+              <li>
+                <span aria-hidden="true">2</span>
+                <p>Klik tombol WhatsApp untuk menghubungi admin.</p>
+              </li>
+              <li>
+                <span aria-hidden="true">3</span>
+                <p>Kirim ukuran atau file desain yang tersedia.</p>
+              </li>
+              <li>
+                <span aria-hidden="true">4</span>
+                <p>Terima penawaran harga dan estimasi pengerjaan.</p>
+              </li>
+            </ol>
+          </section>
+          <div class="catalog-general-contact">
+            <a
+              class="catalog-general-button"
+              data-general-whatsapp
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.6 6L0 24l6.4-1.7a11.9 11.9 0 0 0 5.7 1.5h.1C18.7 23.8 24 18.5 24 12c0-3.2-1.2-6.2-3.5-8.5ZM12.1 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.5-9.9 10-9.9a9.8 9.8 0 0 1 7 2.9 9.8 9.8 0 0 1 2.9 7c0 5.4-4.5 9.9-9.9 9.9Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"
+                />
+              </svg>
+              <span data-general-label
+                >Punya desain sendiri? Konsultasi gratis</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION GALERI ===== -->
+      <section
+        id="galeri"
+        class="page-section galeri-section"
+        aria-labelledby="galeri-title"
+      >
+        <span
+          class="galeri-decoration galeri-decoration-dot"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="galeri-decoration galeri-decoration-ring"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="galeri-decoration galeri-decoration-small-dot"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="galeri-decoration galeri-decoration-square"
+          aria-hidden="true"
+        ></span>
+        <header class="galeri-header">
+          <span class="galeri-pill-tag">GALERI &amp; INSPIRASI PROYEK</span>
+          <h2 id="galeri-title">Galeri</h2>
+        </header>
+        <div class="galeri-grid" id="galeri-items">
+          <article class="galeri-card">
+            <div class="galeri-card-image">
+              <img
+                src="./assets/images/galeri-v-twin.jpg"
+                alt="Model mesin V-Twin hasil cetak 3D"
+                loading="lazy"
+              />
+            </div>
+            <div class="galeri-card-body"><h3>Mesin V-Twin</h3></div>
+          </article>
+          <article class="galeri-card">
+            <div class="galeri-card-image">
+              <img
+                src="./assets/images/galeri-mesin-roll.jpg"
+                alt="Prototipe mesin roll hasil cetak 3D"
+                loading="lazy"
+              />
+            </div>
+            <div class="galeri-card-body"><h3>Mesin Roll</h3></div>
+          </article>
+          <article class="galeri-card">
+            <div class="galeri-card-image">
+              <img
+                src="./assets/images/galeri-piston.jpg"
+                alt="Model mekanisme piston hasil cetak 3D"
+                loading="lazy"
+              />
+            </div>
+            <div class="galeri-card-body"><h3>Piston</h3></div>
+          </article>
+          <article class="galeri-card">
+            <div class="galeri-card-image">
+              <img
+                src="./assets/images/galeri-b2-spirit.png"
+                alt="Model pesawat B-2 Spirit hasil cetak 3D"
+                loading="lazy"
+              />
+            </div>
+            <div class="galeri-card-body"><h3>Pesawat B-2 Spirit</h3></div>
+          </article>
+          <article class="galeri-card">
+            <div class="galeri-card-image">
+              <img
+                src="./assets/images/galeri-dino.webp"
+                alt="Model dinosaurus hasil cetak 3D"
+                loading="lazy"
+              />
+            </div>
+            <div class="galeri-card-body"><h3>Dino</h3></div>
+          </article>
+        </div>
+        <nav class="galeri-navigation" aria-label="Navigasi galeri"></nav>
+      </section>
+
+      <!-- ===== SECTION PANDUAN ===== -->
+      <section
+        id="panduan"
+        class="page-section guide-page"
+        aria-label="Panduan desain dan pemesanan"
+      >
+        <section
+          class="design-guide-section"
+          aria-labelledby="design-guide-title"
+        >
+          <div class="design-guide-container">
+            <header class="design-guide-header">
+              <h2 id="design-guide-title">
+                Panduan Desain &amp; Karakteristik Material
+              </h2>
+              <p>
+                Tips teknis untuk membantu memastikan hasil cetak kuat, presisi,
+                dan sesuai kebutuhan.
+              </p>
+            </header>
+            <div class="design-guide-grid">
+              <article class="design-guide-card">
+                <div class="design-guide-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="3" y="8" width="18" height="8" rx="1.5" />
+                    <path d="M7 8v3M12 8v4M17 8v3" />
+                  </svg>
+                </div>
+                <h3>Alur Percetakan</h3>
+                <p>
+                  Desain 3D dibuat di software CAD, lalu parameter printer
+                  diatur di slicer. Data dikirim untuk dicetak lapis demi lapis.
+                </p>
+              </article>
+              <article class="design-guide-card">
+                <div class="design-guide-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="5" r="1.5" />
+                    <path
+                      d="M11 6.5 6 19M13 6.5 18 19M8.5 14.5a6.5 6.5 0 0 0 7 0"
+                    />
+                  </svg>
+                </div>
+                <h3>Material Support</h3>
+                <p>
+                  Bagian yang menggantung atau memiliki detail rumit mungkin
+                  memerlukan support sementara agar tetap terbentuk saat
+                  dicetak. Setelah proses cetak selesai, support dilepas, lalu
+                  permukaan dan detail produk diperiksa serta dirapikan sesuai
+                  kebutuhan finishing.
+                </p>
+              </article>
+              <article class="design-guide-card">
+                <div class="design-guide-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M6 4H4v2M18 4h2v2M6 20H4v-2M18 20h2v-2" />
+                    <rect x="7.5" y="9" width="9" height="6" rx="1" />
+                  </svg>
+                </div>
+                <h3>Spesifikasi Printer</h3>
+                <p>
+                  Spesifikasi printer memengaruhi ukuran, detail, dan pilihan
+                  warna hasil cetak. Pengaturan printer disesuaikan dengan
+                  desain serta material agar proses pencetakan berjalan efisien
+                  dan hasilnya sesuai kebutuhan.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <tidipi-footer></tidipi-footer>
+  </body>
 </html>

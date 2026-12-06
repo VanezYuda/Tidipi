@@ -64,6 +64,7 @@ body {
   padding: 10px 2px 18px;
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;
   scroll-padding-inline: 2px;
@@ -71,7 +72,7 @@ body {
   scrollbar-color: rgba(35, 145, 177, 0.4) transparent;
   scrollbar-width: thin;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
 }
 
 .galeri-grid.is-dragging {

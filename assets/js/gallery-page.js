@@ -6,7 +6,7 @@ function initGallery(section) {
   const previousButton = section.querySelector('.galeri-arrow-previous');
   const nextButton = section.querySelector('.galeri-arrow-next');
 
-  if (!track || !previousButton || !nextButton || track.dataset.ready === 'true') return;
+  if (!track || track.dataset.ready === 'true') return;
   track.dataset.ready = 'true';
 
   const getStep = () => {
@@ -15,9 +15,14 @@ function initGallery(section) {
     return card ? card.getBoundingClientRect().width + gap : 320;
   };
 
+  const updateButtons = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (previousButton) previousButton.disabled = track.scrollLeft <= 1;
+    if (nextButton) nextButton.disabled = track.scrollLeft >= maxScroll - 1;
+  };
 
-  previousButton.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
-  nextButton.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
+  previousButton?.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+  nextButton?.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
   track.addEventListener('scroll', updateButtons, { passive: true });
   window.addEventListener('resize', updateButtons);
   updateButtons();
@@ -27,7 +32,7 @@ function initGallery(section) {
   let isDragging = false;
 
   track.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
     isDragging = true;
     dragStartX = event.clientX;
     dragStartScroll = track.scrollLeft;
