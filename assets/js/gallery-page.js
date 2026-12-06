@@ -15,11 +15,6 @@ function initGallery(section) {
     return card ? card.getBoundingClientRect().width + gap : 320;
   };
 
-  const updateButtons = () => {
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    previousButton.disabled = track.scrollLeft <= 1;
-    nextButton.disabled = track.scrollLeft >= maxScroll - 1;
-  };
 
   previousButton.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
   nextButton.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
