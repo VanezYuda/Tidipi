@@ -17,7 +17,7 @@ class TidipiFooter extends HTMLElement {
               <li><a href="https://wa.me/6285113138805" target="_blank" rel="noopener noreferrer">WhatsApp: +62 851-1313-8805</a></li>
               <li><a href="https://www.instagram.com/humaspolije/" target="_blank" rel="noopener noreferrer">Instagram Polije: @humaspolije</a></li>
               <li><a href="mailto:politeknik@polije.ac.id">Email: politeknik@polije.ac.id</a></li>
-              <li><a href="https://maps.google.com/?q=Politeknik+Negeri+Jember" target="_blank" rel="noopener noreferrer">Alamat Kampus Polije: Jl. Mastrip PO BOX 164, Jember 68101</a></li>
+              <li><a href="https://maps.app.goo.gl/zWV7vqBz4F6H5G3T8" target="_blank" rel="noopener noreferrer">Alamat Kampus Polije: Jl. Mastrip PO BOX 164, Jember 68101</a></li>
             </ul>
           </div>
         </div>
